@@ -18,8 +18,8 @@ const birdIdle=el('canvas');birdIdle.id='bird2-idle';birdIdle.width=birdIdle.hei
 const bc=birdIdle.getContext('2d');let idleFrame=0,yaw=1,pitch=0,tx=1,ty=0,last=0;
 function drawIdle(){if(typeof B==='undefined'||!B.complete||!B.naturalWidth||!H.complete||!H.naturalWidth)return false;bc.clearRect(0,0,512,512);bc.drawImage(B,1024,512,512,512,0,0,512,512);bc.save();bc.translate(343+2*yaw,275+2*pitch);bc.rotate(.035*yaw+.025*pitch);bc.drawImage(H,192*Math.round((yaw+1)*2),192*Math.round(pitch+1),192,192,-72,-127,144,135);bc.restore();return true}
 function idleTick(now){if(s2.hidden||s2.dataset.busy){idleFrame=0;return}let k=reduce.matches?1:1-Math.exp(-Math.min(80,now-last)/80);last=now;yaw+=(tx-yaw)*k;pitch+=(ty-pitch)*k;if(!drawIdle()||Math.abs(tx-yaw)+Math.abs(ty-pitch)>.003)idleFrame=requestAnimationFrame(idleTick);else idleFrame=0}
-function idleStart(){if(!idleFrame){last=performance.now();idleFrame=requestAnimationFrame(idleTick)}}
-d.addEventListener('pointermove',e=>{if(s2.hidden||s2.dataset.busy||e.pointerType==='touch')return;const r=birdIdle.getBoundingClientRect(),dx=e.clientX-r.left-r.width*.68,dy=e.clientY-r.top-r.height*.48,len=Math.max(10,Math.hypot(dx,dy));tx=dx/len;ty=dy/len;idleStart()},{passive:true});
+function idleStart(){if(window.courseMotion.mobile()){yaw=1;pitch=0;tx=1;ty=0;if(drawIdle())return;}if(!idleFrame){last=performance.now();idleFrame=requestAnimationFrame(idleTick)}}
+d.addEventListener('pointermove',e=>{if(window.courseMotion.mobile()||s2.hidden||s2.dataset.busy||e.pointerType==='touch')return;const r=birdIdle.getBoundingClientRect(),dx=e.clientX-r.left-r.width*.68,dy=e.clientY-r.top-r.height*.48,len=Math.max(10,Math.hypot(dx,dy));tx=dx/len;ty=dy/len;idleStart()},{passive:true});
 new MutationObserver(()=>{dismiss();if(!s2.hidden&&!s2.dataset.busy)idleStart()}).observe(s2,{attributes:true,attributeFilter:['hidden','data-busy']});idleStart();
 d.addEventListener('course:scene',dismiss);
 // Folder thumbnails and high-visibility game glyph; keep the existing game logic.

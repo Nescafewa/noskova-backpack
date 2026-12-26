@@ -44,11 +44,12 @@ function prepare(n,priority='auto'){
 }
 let idle=0;
 function prefetch(from){
+ if(window.courseLoading)return;
  clearTimeout(idle);if(from>=7)return;
  // Fetch only the immediately following scene. Critical cover animation first.
  const tryNext=()=>{if(Number(document.querySelector('main')?.dataset.scene)!==from)return;if(window.courseMotion?.busy(from)){idle=setTimeout(tryNext,350);return}prepare(from+1,'low').catch(()=>{})};idle=setTimeout(tryNext,from===1?3050:(window.courseMotion?.mobile()?1050:650));
 }
-function init(){const scene=Number(document.querySelector('main')?.dataset.scene)||1;prefetch(scene)}
+function init(){if(window.courseLoading)return;const scene=Number(document.querySelector('main')?.dataset.scene)||1;prefetch(scene)}
 document.addEventListener('course:scene',e=>prefetch(e.detail.slide));
 if(document.readyState==='loading')window.addEventListener('load',init,{once:true});else init();
 window.courseAssets={path,canonical,defer,reserve,load,cached,prepare,readyScenes:warmScenes};

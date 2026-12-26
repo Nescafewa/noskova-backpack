@@ -166,7 +166,8 @@ window.courseSfxConfig = {
     if(prepared)return;
     if(pending)return pending;
     pending=(async()=>{
-      if(location.protocol!=='file:'){
+      const streaming=location.protocol==='https:'&&!matchMedia('(max-width:680px) and (orientation:portrait)').matches;
+      if(location.protocol!=='file:'&&!streaming){
         const r=await fetch(source,{cache:'default',credentials:'same-origin'}); if(!r.ok)throw Error('Недоступен локальный файл');
         const blob=await r.blob();if(!isOurs())throw Error('Выбран другой трек');
         local=URL.createObjectURL(blob);media.src=local;

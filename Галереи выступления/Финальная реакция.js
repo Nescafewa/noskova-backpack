@@ -34,12 +34,12 @@ function cleanGrab(im){
 }
 let grabClean=null;
 function drawPose(im,w=444,h=272,x=0,y=0,opacity=1){if(!im?.naturalWidth)return;mc.globalAlpha=opacity;mc.drawImage(im===assets.grab?(grabClean??=cleanGrab(im)):im,x,y,w,h);mc.globalAlpha=1}
-function steps(t,weight,dir=-1){const first=assets[dir<0?'left1':'right1'],second=assets[dir<0?'left2':'right2'];mc.clearRect(0,0,444,276);
+function steps(t,weight,dir=-1){if(window.courseMotion.mobile()){fixedPose(dir<0?'left1':'right1');return}const first=assets[dir<0?'left1':'right1'],second=assets[dir<0?'left2':'right2'];mc.clearRect(0,0,444,276);
  const gait=(t/(weight>.8?170:245))%2,idx=Math.floor(gait),u=gait%1,k=smooth((u-.66)/.34);const a=idx?second:first,b=idx?first:second;
  drawPose(a);drawPose(b,444,272,0,0,k);
 }
-function fixedPose(name){mc.clearRect(0,0,444,276);const im=assets[name];if(name==='turn'){let w=159;drawPose(im,w,272,(444-w)/2,0)}else if(name==='grab'){drawPose(im,444,206,0,65)}else drawPose(im)}
-function turnCrouched(progress){mc.clearRect(0,0,444,276);const im=assets.grab,k=smooth(progress),dir=k<.5?1:-1,scale=.73+.27*Math.abs(Math.cos(k*Math.PI));mc.save();mc.translate(222,0);mc.scale(dir*scale,1);drawPose(im,444,206,-222,65);mc.restore()}
+let mobilePose='';function fixedPose(name){if(window.courseMotion.mobile()){if(name==='left2')name='left1';if(name==='right2')name='right1';if(mobilePose===name)return;mobilePose=name;}mc.clearRect(0,0,444,276);const im=assets[name];if(name==='turn'){let w=159;drawPose(im,w,272,(444-w)/2,0)}else if(name==='grab'){drawPose(im,444,206,0,65)}else drawPose(im)}
+function turnCrouched(progress){if(window.courseMotion.mobile()){fixedPose('grab');return}mc.clearRect(0,0,444,276);const im=assets.grab,k=smooth(progress),dir=k<.5?1:-1,scale=.73+.27*Math.abs(Math.cos(k*Math.PI));mc.save();mc.translate(222,0);mc.scale(dir*scale,1);drawPose(im,444,206,-222,65);mc.restore()}
 
 
 // Decode before the first moving frame; retry a transient local-server or decoder failure.
@@ -91,7 +91,7 @@ function follow(now){raf=0;if(!window.courseMotion.frame('s7-follow',now)){raf=r
  if(reduce.matches){followDir=followWanted;updateFollowTarget(followDir);followX=targetX;followY=targetY;paintFollow(followDir);followArmed=false;stopFoot();return}
  // Turn around the body's centre before translating. A short one-piece pivot
  // keeps the body's position fixed rather than teleporting it to the opposite beak anchor.
- if(!pivotStart&&followWanted!==followDir&&now-lastTurnAt>=180){pivotStart=now;pivotFrom=followDir;pivotTo=followWanted;stopFoot('bird-pivot')}
+ if(window.courseMotion.mobile()&&followWanted!==followDir){followDir=followWanted;updateFollowTarget(followDir)}else if(!pivotStart&&followWanted!==followDir&&now-lastTurnAt>=180){pivotStart=now;pivotFrom=followDir;pivotTo=followWanted;stopFoot('bird-pivot')}
  if(pivotStart){const u=clamp((now-pivotStart)/145),scale=1-.16*Math.sin(Math.PI*u);followDir=u<.5?pivotFrom:pivotTo;paintFollow(followDir,scale);if(u<1){raf=requestAnimationFrame(follow);return}pivotStart=0;lastTurnAt=now;updateFollowTarget(followDir)}
  const dx=targetX-followX,dy=targetY-followY,dist=Math.hypot(dx,dy),distance=Math.min(dist,dt*.28,dist*(1-Math.exp(-dt/300)));
  if(dist>3&&dt<=0){raf=requestAnimationFrame(follow);return}
@@ -126,10 +126,10 @@ function render(ms){lastRendered=ms;if(window.courseMotion.mobile()){for(const q
  }
  if(!out){
   if(window.courseMotion.mobile())window.courseMotion.hide(moving,false);else moving.hidden=false;if(!window.courseMotion.mobile()||moving.style.opacity!=='1')moving.style.opacity='1';let bodyX,bodyY,beakX,beakY;
-  if(ms<APPROACH){bodyX=visibleRight()+60-(visibleRight()+60-548)*approach;bodyY=505+39*approach;steps(ms,.68,-1);moving.style.transform='translate3d('+(bodyX-8)+'px,'+(bodyY-64-3*Math.abs(Math.sin(ms*.035)))+'px,0)';footBeat(ms,'final-approach-step',245,bodyX-8<visibleRight()&&approach<.98);}
+  if(ms<APPROACH){bodyX=visibleRight()+60-(visibleRight()+60-548)*approach;bodyY=505+39*approach;steps(ms,.68,-1);moving.style.transform='translate3d('+(bodyX-8)+'px,'+(bodyY-64-(window.courseMotion.mobile()?0:3*Math.abs(Math.sin(ms*.035))))+'px,0)';footBeat(ms,'final-approach-step',245,bodyX-8<visibleRight()&&approach<.98);}
   else if(pick){stopFoot('sock-grip');bodyX=548;bodyY=542;fixedPose('grab');moving.style.transform='translate3d('+(bodyX-10)+'px,'+(bodyY-176)+'px,0)';}
   else if(turning){const t=smooth((ms-GRAB)/(TURN-GRAB));bodyX=548+5*t;bodyY=542+110*t;turnCrouched(t);moving.style.transform='translate3d('+(bodyX-10)+'px,'+(bodyY-176)+'px,0)';if(t>=.5&&!turnStepDone){turnStepDone=true;window.courseSfx?.step(7,'sock-turn-step')}}
-  else{bodyX=900+1120*dep;bodyY=543;steps(ms,1,1);moving.style.transform='translate3d('+(bodyX-342)+'px,'+(bodyY-65-3*Math.abs(Math.sin(ms*.035)))+'px,0)';footBeat(ms,'sock-carry-step',170,bodyX-342<visibleRight());}
+  else{bodyX=900+1120*dep;bodyY=543;steps(ms,1,1);moving.style.transform='translate3d('+(bodyX-342)+'px,'+(bodyY-65-(window.courseMotion.mobile()?0:3*Math.abs(Math.sin(ms*.035))))+'px,0)';footBeat(ms,'sock-carry-step',170,bodyX-342<visibleRight());}
   beakX=ms<GRAB?558:ms<TURN?bodyX+12+329*smooth((ms-GRAB)/(TURN-GRAB)):bodyX+2;beakY=pick?555:turning?bodyY+13:bodyY-22;
   thread.style.opacity=String(smooth((ms-APPROACH-170)/150));if(ms>=APPROACH+170)drawThread(sx+322,sy+65,beakX,beakY,Math.max(5,28*(1-dep)));
   setPhase(ms<TURN?(turning?'turning':pick?'picking':'approaching'):'carrying');return true
@@ -140,7 +140,7 @@ function render(ms){lastRendered=ms;if(window.courseMotion.mobile()){for(const q
  stopFoot('bird-left-stage');setPhase(sockExitAt===null?'thread-leaving':'wait-return');return true
 }
 function drawThread(x0,y0,x1,y1,slack){const dx=x1-x0,d='M'+x0.toFixed(1)+' '+y0.toFixed(1)+' C'+(x0+.20*dx).toFixed(1)+' '+(y0+slack).toFixed(1)+' '+(x0+.56*dx).toFixed(1)+' '+(y1+slack*1.24).toFixed(1)+' '+x1.toFixed(1)+' '+y1.toFixed(1);for(const path of thread.children)path.setAttribute('d',d)}
-function start(){if(played||!entered||scene.hidden)return;mobileBounds=null;window.courseMotion.reset("s7-main");played=true;const token=++ticket;board.classList.add('sf-sent');setPhase('loading');Promise.all([walk,stand,sock,sockBottom,...Object.values(assets)].map(ready)).then(()=>{if(token!==ticket||scene.hidden)return;prepareBounds();if(window.courseMotion.mobile()&&!grabClean)grabClean=cleanGrab(assets.grab);stage.hidden=false;t0=performance.now();if(reduce.matches){render(RETURN_START);return}
+function start(){if(played||!entered||scene.hidden)return;mobilePose='';mobileBounds=null;window.courseMotion.reset("s7-main");played=true;const token=++ticket;board.classList.add('sf-sent');setPhase('loading');Promise.all([walk,stand,sock,sockBottom,...Object.values(assets)].map(ready)).then(()=>{if(token!==ticket||scene.hidden)return;prepareBounds();if(window.courseMotion.mobile()&&!grabClean)grabClean=cleanGrab(assets.grab);stage.hidden=false;t0=performance.now();if(reduce.matches){render(RETURN_START);return}
 const tick=now=>{raf=0;if(token!==ticket||scene.hidden)return;if(!window.courseMotion.frame('s7-main',now)){raf=requestAnimationFrame(tick);return}if(render(now-t0))raf=requestAnimationFrame(tick);else{text.textContent='Шкибик вернулся и смотрит на курсор.'}};raf=requestAnimationFrame(tick)}).catch(()=>{if(token!==ticket)return;played=false;stage.hidden=true;setPhase('armed');text.textContent='Не удалось загрузить персонажа. Нажми на реакцию ещё раз.'})}
 // Clicking after exit is an explicit shortcut, not a new reaction or duplicate vote.
 // Return always starts 1000 ms after the sock has cleared the stage.

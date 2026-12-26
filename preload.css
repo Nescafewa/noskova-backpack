@@ -1,0 +1,12 @@
+html[data-course-loading]::before{content:"Загрузка…";position:fixed;inset:0;z-index:99990;background:#eee8e0;color:#47352a;display:grid;place-content:center;font:600 clamp(18px,3vw,30px)/1.2 system-ui,sans-serif}
+html[data-course-loading] #course-preload{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#eee8e0;padding:20px;cursor:default;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#47352a;overflow:auto;transform:none}
+.preload-card{background:#fffdf8;border-radius:26px;box-shadow:0 20px 80px #30201922;border:1px solid #cbbdae;width:min(100%,460px);padding:clamp(23px,5vw,38px);box-sizing:border-box;text-align:left}
+#course-preload .preload-card h1{position:static;transform:none;font:700 clamp(26px,5.5vw,37px)/1.1 system-ui,sans-serif;letter-spacing:-.04em;margin:10px 0}
+.preload-kicker{font-size:13px;letter-spacing:.03em;color:#7e6553}
+#preload-copy,#preload-hint{font:400 15px/1.5 system-ui,sans-serif;color:#655447;margin:10px 0 20px}
+#preload-hint{margin:20px 0 0;min-height:22px}
+#preload-progress{width:100%;height:12px;border:none;border-radius:10px;overflow:hidden;display:block;accent-color:#a87554;background:#e7ddd0}
+#preload-progress::-webkit-progress-bar{background:#e7ddd0;border-radius:10px}#preload-progress::-webkit-progress-value{background:#a87554;border-radius:10px}#preload-progress::-moz-progress-bar{background:#a87554;border-radius:10px}
+.preload-meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:12px}
+#preload-retry{margin-top:18px;border:0;border-radius:12px;padding:12px 18px;color:white;background:#936344;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer}
+html[data-course-loading] main,html[data-course-loading] #deckNav{pointer-events:none;}
