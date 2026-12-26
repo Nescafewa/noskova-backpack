@@ -21,16 +21,46 @@ const face=svg('svg',{viewBox:'0 0 400 400',role:'img','aria-label':'Десят�
 face.append(svg('circle',{cx:200,cy:200,r:199,fill:'#65513b'}),dial);
 countries.forEach((c,i)=>{const g=svg('g',{transform:'rotate('+i*36+' 200 200)'});g.append(svg('path',{d:'M200 200L'+polar(190,-108)+'A190 190 0 0 1 '+polar(190,-72)+'Z',fill:colors[i],stroke:'#736449','stroke-width':1.1}));const t=svg('text',{x:200,y:62,'text-anchor':'middle','font-family':'Georgia,serif','font-weight':'bold','font-size':16,fill:'#2e312a'});t.textContent=c;g.append(t);const dot=svg('circle',{cx:200,cy:22,r:2,fill:'#fff2ce'});g.append(dot);dial.append(g)});
 face.append(svg('circle',{cx:200,cy:200,r:17,fill:'#d9c895',stroke:'#726043','stroke-width':3}),svg('circle',{cx:196,cy:195,r:4,fill:'#f3e9bc'}));wheel.append(face,el('span','pin'));
-const m=el('div','course-mobile-controls');document.body.append(m);const sm=el('button','trip-spin','Крутить'),om=el('span','trip-result');sm.setAttribute('aria-label','Крутить колесо стран');const sr=el('span','rx-sr');sr.setAttribute('role','status');sr.setAttribute('aria-atomic','true');document.body.append(sr);
+const m=el('div','course-mobile-controls');document.body.append(m);const sm=el('button','trip-spin','Крутить'),om=el('span','trip-result');sm.type='button';sm.setAttribute('aria-label','Крутить колесо стран');const sr=el('span','rx-sr');sr.setAttribute('role','status');sr.setAttribute('aria-atomic','true');document.body.append(sr);
 let rotating=false,anim=null,timer=0,angle=0,generation=0,bag=[],picked=null;
 function randomInt(n){const limit=Math.floor(4294967296/n)*n,a=new Uint32Array(1);do{crypto.getRandomValues(a)}while(a[0]>=limit);return a[0]%n}
 function takeCountry(){if(!bag.length){bag=Array.from({length:countries.length},(_,i)=>i);for(let i=bag.length-1;i>0;i--){let j=randomInt(i+1);[bag[i],bag[j]]=[bag[j],bag[i]]}}return bag.pop()}
-const setSpin=(busy,msg)=>{rotating=busy;for(const b of [spin,sm]){b.setAttribute('aria-disabled',String(busy));b.textContent=busy?'Крутится…':wheelbox.dataset.winner?'Крутить ещё':'Крутить';b.disabled=busy}out.textContent=om.textContent=msg;sr.textContent=msg};
+const setSpin=(busy,msg)=>{rotating=busy;for(const b of [spin,sm]){b.setAttribute('aria-disabled',String(busy));b.textContent=busy?'Крутится…':wheelbox.dataset.winner?'Крутить ещё':'Крутить';b.disabled=busy}wideHit.disabled=busy;wideHit.setAttribute('aria-disabled',String(busy));wideHit.setAttribute('aria-label',wheelbox.dataset.winner?'Крутить колесо ещё':'Крутить колесо стран');out.textContent=om.textContent=msg;sr.textContent=msg};
+// The portrait scene is laid out on a 1600-unit stage. Rotate one bounded bitmap,
+// not a hierarchy of SVG text/paths inside a filtered, scaled ancestor. Keep the
+// vector original static; remove all temporary backing memory at the end of the spin.
+let wheelFx=null;
+function portraitRotor(){
+ const rect=face.getBoundingClientRect(),px=Math.max(128,Math.min(1024,Math.ceil(rect.width*Math.min(3,window.devicePixelRatio||1))));
+ const cv=document.createElement('canvas');cv.width=cv.height=px;
+ const c=cv.getContext('2d');if(!c||typeof Path2D==='undefined')return null;
+ c.setTransform(px/400,0,0,px/400,0,0);
+ const circ=(x,y,r,fill,line,width)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=fill;c.fill();if(line){c.lineWidth=width;c.strokeStyle=line;c.stroke()}};
+ circ(200,200,199,face.firstElementChild.getAttribute('fill'));
+ Array.from(dial.children).forEach((group,i)=>{
+  const p=group.querySelector('path'),t=group.querySelector('text'),dot=group.querySelector('circle');c.save();c.translate(200,200);c.rotate(i*2*Math.PI/countries.length);c.translate(-200,-200);
+  const a=new Path2D(p.getAttribute('d'));c.fillStyle=p.getAttribute('fill');c.fill(a);c.lineWidth=+p.getAttribute('stroke-width');c.strokeStyle=p.getAttribute('stroke');c.stroke(a);
+  c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle=t.getAttribute('fill');c.font=t.getAttribute('font-weight')+' '+t.getAttribute('font-size')+'px '+t.getAttribute('font-family');c.fillText(t.textContent,+t.getAttribute('x'),+t.getAttribute('y'));
+  circ(+dot.getAttribute('cx'),+dot.getAttribute('cy'),+dot.getAttribute('r'),dot.getAttribute('fill'));c.restore()
+ });
+ circ(200,200,17,'#d9c895','#726043',3);circ(196,195,4,'#f3e9bc');
+ cv.setAttribute('aria-hidden','true');cv.className='trip-spin-raster';cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform-origin:50% 50%';
+ const originalFilter=wheel.style.filter,visible=face.style.visibility;
+ wheel.insertBefore(cv,face);face.style.visibility='hidden';wheel.style.filter='none';
+ wheelFx=()=>{face.style.visibility=visible;wheel.style.filter=originalFilter;cv.remove();cv.width=cv.height=1};
+ return cv
+}
+function clearWheelFx(){if(wheelFx){wheelFx();wheelFx=null}}
 function spinNow(){if(rotating)return;window.courseSfx?.play('spinClick',{scenes:[6],reason:'spin-button'});let pick=picked=takeCountry(),old=angle,target=old+360*5+((360-36*pick-old%360+360)%360),token=++generation;setSpin(true,'Выбираем страну…');angle=target;
-if(!reduced.matches){window.courseSfx?.play('wheel',{scenes:[6],reason:'wheel-4-second-spin'});anim=dial.animate([{transform:'rotate('+old+'deg)'},{transform:'rotate('+target+'deg)'}],{duration:4000,easing:'cubic-bezier(.12,.64,.14,1)',fill:'forwards'});}
-timer=setTimeout(()=>{if(token!==generation)return;window.courseSfx?.stop('wheel','wheel-finished');dial.style.transform='rotate('+target+'deg)';anim?.cancel();anim=null;wheelbox.dataset.winner=countries[pick];picked=null;setSpin(false,'Пункт назначения: '+countries[pick])},reduced.matches?1:4000)}
+if(!reduced.matches){window.courseSfx?.play('wheel',{scenes:[6],reason:'wheel-4-second-spin'});let rotor=dial;
+ if(mobile.matches){try{rotor=portraitRotor()}catch{clearWheelFx();rotor=null}}
+ // A disabled/unavailable animation must not prevent the independent result timer.
+ try{if(rotor)anim=rotor.animate([{transform:'rotate('+old+'deg)'},{transform:'rotate('+target+'deg)'}],{duration:4000,easing:'cubic-bezier(.12,.64,.14,1)',fill:'forwards'})}catch{clearWheelFx();anim=null}}
+timer=setTimeout(()=>{if(token!==generation)return;window.courseSfx?.stop('wheel','wheel-finished');angle=target%360;dial.style.transform='rotate('+angle+'deg)';anim?.cancel();anim=null;clearWheelFx();wheelbox.dataset.winner=countries[pick];picked=null;setSpin(false,'Пункт назначения: '+countries[pick])},reduced.matches?1:4000)}
+const wideHit=el('button','trip-wide-target');wideHit.type='button';
+wideHit.setAttribute('aria-label','Крутить колесо стран');wideHit.onclick=e=>{e.stopPropagation();spinNow()};wheel.append(wideHit);
 spin.onclick=sm.onclick=spinNow;
-function cancelSpin(){if(!rotating)return;window.courseSfx?.stop('wheel','wheel-cancelled');if(picked!==null){bag.push(picked);picked=null}generation++;clearTimeout(timer);anim?.cancel();anim=null;dial.style.transform='rotate('+angle+'deg)';setSpin(false,wheelbox.dataset.winner?'Пункт назначения: '+wheelbox.dataset.winner:'Выбери маршрут')}
+function cancelSpin(){if(!rotating)return;window.courseSfx?.stop('wheel','wheel-cancelled');if(picked!==null){bag.push(picked);picked=null}generation++;clearTimeout(timer);anim?.cancel();anim=null;clearWheelFx();dial.style.transform='rotate('+angle+'deg)';setSpin(false,wheelbox.dataset.winner?'Пункт назначения: '+wheelbox.dataset.winner:'Выбери маршрут')}
 const rbox=el('div','rx-board'),head=el('div','rx-head'),total=el('span','rx-total'),row=el('div','rx-row'),hint=el('span','rx-help'),keys=['fire','heart','like'],emoji=['🔥','❤️','👍'],names=['Огонь','Красное сердце','Нравится'];head.append(el('b','','Твои реакции'),total);rbox.append(head,row,hint);$('#s7').append(rbox);
 const api=null,storageKey='noskova-backpack:audience:v1';let state={total:0,counts:{},mine:[]},mode=api?'pending':'local',pending=new Set(),mobileBtns=[],normalBtns=[],serial=Promise.resolve(),refreshing=false,revision=0;
 let localSet=new Set();function loadLocal(){try{let v=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(v))localSet=new Set(v.filter(k=>keys.includes(k)||k==='surprise'))}catch{}return{total:Number(localSet.size>0),counts:Object.fromEntries(keys.map(k=>[k,+localSet.has(k)])),mine:[...localSet]}}

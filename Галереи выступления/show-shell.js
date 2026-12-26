@@ -23,6 +23,7 @@
    n=bounds(n);if(n===current&&!flag){before(n);update(n);return}
    if(n===requested&&flag)return;
    const key=++ticket;requested=n;flag=true;
+   if(n!==current){try{await window.courseAssets.prepare(n,'high')}catch(error){if(key===ticket){flag=false;requested=current;console.warn('Сцена ещё не загрузилась; повторите переход.',error);await playMask(0,0)}return}if(key!==ticket)return}
    document.dispatchEvent(new CustomEvent('course:transition',{detail:{from:current,to:n}}));
    if(current===3&&n===4)window.courseSfx?.play('zipper',{scenes:[3,4],reason:'open-pencil-case'});
    if(current===4&&n===5)window.courseSfx?.play('album',{scenes:[4,5],reason:'open-album'});

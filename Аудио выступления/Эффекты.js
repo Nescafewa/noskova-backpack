@@ -10,12 +10,17 @@ function openGate(e){if(e.isTrusted)unlocked=true}
 for(const type of ['pointerdown','keydown','click'])document.addEventListener(type,openGate,true);
 for(const [key,c] of Object.entries(cfg)){
  if(!/^(?:\d{2}-[ABC]|10-C-sync|step-paw-[abc])\.wav$/.test(c.file))continue;
- const a=new Audio(new URL('Аудио выступления/Выбранные 25.12/'+encodeURIComponent(c.file),document.baseURI).href);a.preload='auto';a.volume=c.volume;a.loop=false;
+ const a=new Audio();a.preload='none';a.src=new URL('Аудио выступления/Выбранные 25.12/'+encodeURIComponent(c.file),document.baseURI).href;a.volume=c.volume;a.loop=false;
  const slot={a,config:c,plays:0,requests:0,token:0};slots.set(key,slot);
  a.addEventListener('play',()=>{if(!active.has(key))return;slot.plays++;const rec=active.get(key);note({event:'play',key,file:c.file,reason:rec.reason,token:rec.token,volume:a.volume})});
  a.addEventListener('ended',()=>{if(active.has(key)){const rec=active.get(key);active.delete(key);note({event:'end',key,reason:rec.reason,token:rec.token})}});
  a.addEventListener('error',()=>{if(active.has(key)){active.delete(key);note({event:'error',key,file:c.file})}});
 }
+const soundsByScene={1:['latch','chirp'],2:['cloth','extract','setDown','chirp','step1','step2','step3'],3:['folder','click','zipper','chirp'],4:['bead','album','chirp'],5:['page','tickets','chirp'],6:['spinClick','wheel','pocket','chirp'],7:['reaction','chirp','step1','step2','step3']};
+function primeScene(n){for(const k of soundsByScene[n]||[]){const a=slots.get(k)?.a;if(a&&a.preload==='none')a.preload='auto'}}
+document.addEventListener('course:transition',e=>primeScene(e.detail?.to));
+document.addEventListener('course:scene',e=>{if(e.detail?.slide>1)primeScene(e.detail.slide)});
+document.addEventListener('pointerdown',()=>primeScene(1),{once:true,capture:true});
 function stop(key,reason='stop'){const slot=slots.get(key),rec=active.get(key);if(!slot||!rec)return;
  active.delete(key);slot.token++;slot.a.pause();try{slot.a.currentTime=0}catch{}note({event:'stop',key,reason,token:rec.token})}
 function play(key,o={}){

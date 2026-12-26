@@ -1,5 +1,5 @@
 /* Arrival: source photograph is the very first scene; never expose the bare table while the cast decodes. */
-main:not([data-scene]),main[data-scene="1"],main #s1{background:#a97b53 url("../layers/ds-1/01/Стол и рюкзак.png") center/100% 100% no-repeat}
+main:not([data-scene]),main[data-scene="1"],main #s1{background:#a97b53 url("../layers/ds-1/01/Стол и рюкзак.webp") center/100% 100% no-repeat}
 main #s1 #coverFlap{left:64.8%;top:37%;width:10%;height:23%;border-radius:40%;z-index:3;touch-action:manipulation}
 
 

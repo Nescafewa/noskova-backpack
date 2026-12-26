@@ -1,7 +1,7 @@
 /* All responsive changes are scoped to the body class and portrait query. */
 @media(max-width:680px) and (orientation:portrait){
  body.course-portrait{background:#ca9566}
- body.course-portrait main{height:var(--portrait-height,3463px)!important; background:#dca675 url("../Комплект для расстановки/Стол и стена.png") center top/auto 120% no-repeat!important;transform:translate(-50%,-50%) scale(var(--scale,1));overflow:hidden;}
+ body.course-portrait main{height:var(--portrait-height,3463px)!important; background:transparent!important;transform:translate(-50%,-50%) scale(var(--scale,1));overflow:hidden;}
  body.course-portrait #s1{background:transparent!important}
  body.course-portrait main section{overflow:hidden}
  body.course-portrait .mobile-plane{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;pointer-events:none;overflow:visible}
@@ -17,7 +17,7 @@
  body.course-portrait #s6 h1{font-size:143px!important}
  body.course-portrait #s7 h1{font-size:130px!important}
  body.course-portrait .final-copy .final-beat{font-size:88px!important;line-height:1.15!important;display:block!important;margin-top:22px}
- body.course-portrait #s1 .mobile-cover-art{position:absolute;inset:0;z-index:0;pointer-events:none;background:url("../layers/ds-1/01/Стол и рюкзак.png") center/100% 100% no-repeat;
+ body.course-portrait #s1 .mobile-cover-art{position:absolute;inset:0;z-index:0;pointer-events:none;background:url("../layers/ds-1/01/Стол и рюкзак.webp") center/100% 100% no-repeat;
   clip-path:polygon(57% 25%,63% 24%,63% 20%,65% 18%,67% 18%,70% 19%,73% 19%,76% 23%,77% 26%,83% 26%,87% 34%,92% 45%,94% 54%,95% 62%,94% 68%,91% 74%,87% 78%,87% 85%,85% 90%,82% 95%,77% 96%,59% 96%,55% 94%,52% 88%,51% 80%,48% 77%,45% 71%,44% 65%,44% 59%,45% 51%,48% 43%,52% 35%);filter:drop-shadow(0 12px 10px #3b211545)}
  body.course-portrait #s1 #coverCanvas{width:1600px;height:900px}
  body.course-portrait #s1 .mac-latch-patch{width:1600px;height:900px}
@@ -128,7 +128,7 @@
  body.course-portrait .m26-old-text{display:none!important}
  body.course-portrait .m26-text{margin:0;display:block!important;white-space:pre-wrap;pointer-events:none;z-index:8;overflow:visible}
  body.course-portrait #s1 .mobile-cover-art,body.course-portrait #s1 .mac-latch-patch{display:none!important}
- body.course-portrait .m26-bag{position:absolute;z-index:1;pointer-events:none;background-image:url("../Комплект для расстановки/Графика/02-bags-alpha.png");background-repeat:no-repeat;background-size:294.0141% 203.2397%;background-position:84.8457% 95.6067%}
+ body.course-portrait .m26-bag{position:absolute;z-index:1;pointer-events:none;background-image:url("../Комплект для расстановки/Графика/02-bags-alpha.webp");background-repeat:no-repeat;background-size:294.0141% 203.2397%;background-position:84.8457% 95.6067%}
  body.course-portrait .m26-clasp{position:absolute;inset:0;background:inherit;clip-path:polygon(46.6% 25.4%,55.6% 25.4%,56.4% 29.7%,56.1% 38.6%,54.3% 41.7%,47.5% 41.7%,46.1% 38.6%);transform-origin:51% 26%;pointer-events:none}
  body.course-portrait #s1.mac-landed .m26-clasp{animation:m26-clasp-nudge 1.15s ease-in-out infinite}
  @keyframes m26-clasp-nudge{0%,52%,100%{transform:rotate(0deg)}14%{transform:rotate(-4deg)}27%{transform:rotate(3deg)}39%{transform:rotate(-1.5deg)}}
@@ -159,3 +159,42 @@
  body.course-portrait:has(#deckNav .deck-jumps:not([hidden])) #mobilePod:not([hidden]){bottom:auto!important}
 }
 @media(max-width:680px) and (orientation:portrait) and (prefers-reduced-motion:reduce){body.course-portrait #s1.mac-landed .m26-clasp{animation:none}}
+
+/* Mobile review, 26 Dec: scoped to portrait, never the wide composition. */
+@media(max-width:680px) and (orientation:portrait){
+ body.course-portrait #s3 #gDesk .g-lid{
+  top:0!important;left:50%!important;transform:translate(-50%,calc(-100% - 14px))!important;
+  width:max-content!important;min-width:0!important;height:auto!important;min-height:0!important;
+  display:inline-grid!important;place-items:center;box-sizing:border-box;white-space:nowrap;
+  font:600 18px/1.1 system-ui!important;letter-spacing:.025em;padding:10px 18px!important;
+  -webkit-appearance:none;appearance:none;margin:0;
+ }
+ body.course-portrait #s3 #gDesk .g-lid::after{content:"";position:absolute;inset:-36px -8px;pointer-events:auto}
+ body.course-portrait #s5 .g-spread .g-pages{top:86.5%!important;gap:12px!important;align-items:center}
+ body.course-portrait #s5 .g-spread .g-pages :is(button,.g-spread-count){
+  -webkit-appearance:none;appearance:none;position:relative;display:grid;place-items:center;line-height:1!important;box-sizing:border-box;
+  height:64px!important;min-height:64px!important;min-width:90px!important;margin:0!important;padding:0 12px!important;font-size:34px!important
+ }
+ body.course-portrait #s5 .g-pages button::after{content:"";position:absolute;inset:-44px -12px}
+ body.course-portrait:has(main[data-scene]) #deckNav{
+  grid-auto-rows:max-content!important;gap:0!important;align-content:center!important;align-items:center!important;
+  box-sizing:border-box!important;min-height:48px!important;height:auto!important;padding:2px 6px!important;
+ }
+ body.course-portrait:has(main[data-scene]) #deckNav:has(.deck-jumps:not([hidden])){
+  padding:4px 6px 6px!important;row-gap:3px!important;grid-template-rows:44px 44px!important
+ }
+ body.course-portrait #deckNav :is(#deckBack,#deckNext,#deckCount){margin:0!important;padding:0!important;align-self:center;line-height:1!important;height:44px!important;min-height:44px!important;display:grid;place-items:center;box-sizing:border-box}
+ body.course-portrait #deckNav .deck-arrow{display:grid!important;place-items:center;transform:none!important;padding:0!important;line-height:1;text-indent:0}
+ body.course-portrait #deckNav .deck-arrow svg{width:15px;height:15px;display:block}
+ body.course-portrait #deckNav .deck-jumps:not([hidden]){height:44px!important;align-items:center!important;align-self:center;box-sizing:border-box;padding:0!important;margin:0!important}
+ body.course-portrait #deckNav .deck-jumps>button{margin:0!important;box-sizing:border-box;height:44px!important;min-height:44px!important;line-height:1!important;transform:none!important}
+ body.course-portrait #deckNav button{-webkit-appearance:none;appearance:none}
+}
+
+@media(max-width:680px) and (orientation:portrait){
+ body.course-portrait #deckNav .deck-arrow{font-size:0!important;width:20px;height:20px}
+ body.course-portrait #deckNav .deck-arrow::before{content:"";display:block;width:7px;height:7px;box-sizing:border-box;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);border-radius:1px}
+ body.course-portrait #deckNav #deckBack .deck-arrow::before{transform:rotate(-135deg)}
+}
+
+@media (max-width:680px) and (orientation:portrait){body.course-portrait main:before{content:"";position:absolute;inset:0;background:#dca675 url("../Комплект для расстановки/Стол и стена.webp") center top/auto 120% no-repeat;z-index:-1;pointer-events:none}}

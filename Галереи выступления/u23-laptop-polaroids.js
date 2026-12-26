@@ -18,7 +18,7 @@ function photoAt(i){pi=Math.max(0,Math.min(captions.length-1,i));photoImg.src=da
 photoBody.append(photoImg,cap);cap.setAttribute('aria-live','polite');pfoot.append(pp,count,pn);photo.append(photoBody,pclose,pfoot);
 photo.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();photoAt(pi+(e.key==='ArrowRight'?1:-1));}});
 photo.addEventListener('close',()=>{if(pOpener?.isConnected)pOpener.focus({preventScroll:true})});
-document.querySelectorAll('section:not(#s7) .g-frame').forEach(b=>{const i=data.polaroids.findIndex(f=>f===decodeURIComponent(b.querySelector('.g-print')?.getAttribute('src')||''));if(i<0)return;
+document.querySelectorAll('section:not(#s7) .g-frame').forEach(b=>{const i=Number(b.dataset.photoIndex??-1);if(i<0)return;
 b.setAttribute('aria-label','Рассмотреть полароид: '+captions[i]);const wall=el('span','u23-wall-caption',captions[i]);wall.setAttribute('aria-hidden','true');b.append(wall);
 b.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();pOpener=b;photoAt(i);if(!photo.open)photo.showModal();pclose.focus({preventScroll:true})},true)});
 const game=sheet('u23-game','Крестики-нолики с компьютером'),gameHeader=el('header'),appTag=el('small','u23-app','МИНИ-ИГРА  /  НОУТБУК'),gt=el('h2','','Крестики-нолики'),status=el('p','u23-game-status'),board=el('div','u23-grid'),gclose=btn('u23-round','×','Закрыть игру',()=>game.close()),restart=btn('u23-restart','Новая партия','Начать новую партию',reset);
@@ -48,7 +48,7 @@ game.addEventListener('close',()=>{clearTimeout(cpuTimer);if(gameOpener?.isConne
 const mobile=document.querySelector('.g-mobile');
 function mobileButton(){if(!scene.hidden&&!mobile.hidden&&desk.dataset.open==='true'&&!mobile.querySelector('.u23-mobile-game'))mobile.append(launcher('u23-mobile-game'));}
 if(mobile){new MutationObserver(mobileButton).observe(mobile,{childList:true});mobileButton();}
-const names=Object.keys(data.folders),seen=new Set(),stageViewerTitle=document.getElementById('gTitle'),pouch=[...scene.querySelectorAll(':scope > img')].find(i=>decodeURIComponent(i.getAttribute('src')).endsWith('/Пенал с петлёй.png'));
+const names=Object.keys(data.folders),seen=new Set(),stageViewerTitle=document.getElementById('gTitle'),pouch=[...scene.querySelectorAll(':scope > img')].find(i=>decodeURIComponent(window.courseAssets.path(i)).endsWith('/Пенал с петлёй.png'));
 if(!pouch)return;
 const hotspot=btn('u23-pencil-hit','','Открыть пенал и перейти к экрану 4',()=>{if(typeof show==='function')show(4)});hotspot.id='u23-pencil-hit';
 Object.assign(hotspot.style,{left:pouch.style.left,top:pouch.style.top,width:pouch.style.width});pouch.classList.add('u23-pencil-art');pouch.after(hotspot);

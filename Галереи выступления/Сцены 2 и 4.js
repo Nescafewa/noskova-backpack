@@ -7,15 +7,15 @@ const d=document,s2=d.getElementById('s2'),s4=d.getElementById('s4');if(!s2||!s4
 const by=(s,q)=>s.querySelector(q),all=(s,q)=>Array.from(s.querySelectorAll(q)),
  mq=matchMedia('(prefers-reduced-motion:reduce)'),clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>{t=clamp(t);return t*t*(3-2*t)},lerp=(a,b,t)=>a+(b-a)*t,
  svg=(tag,attrs)=>{const n=d.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,v);return n},
- img=(s,name)=>all(s,':scope>img').find(i=>decodeURIComponent(i.getAttribute('src')).endsWith('/'+name+'.png')),
+ img=(s,name)=>all(s,':scope>img').find(i=>decodeURIComponent(window.courseAssets.path(i)).replace(/\.(png|webp)$/i,'').endsWith('/'+name)),
  birdPath='Комплект для расстановки/Шкибик/',dest=n=>window.show(n),
  iconBtn=(parent,title,fn)=>{const x=d.createElement('button');x.type='button';x.className='sc24-hit';x.title=title;x.setAttribute('aria-label',title);x.onclick=e=>{e.stopPropagation();fn()};parent.append(x);return x};
 function rig(section,config){
  const g=d.createElement('div');g.className='sc24-rig';g.setAttribute('aria-hidden','true');section.append(g);
- const poses=config.map(([name,w,ax,ay,flip])=>{let im=new Image();im.className='sc24-pose';im.alt='';im.draggable=false;im.width=w;im.src=birdPath+name+'.png';g.append(im);return {im,w,ax,ay,flip:flip===true}});
+ const poses=config.map(([name,w,ax,ay,flip])=>{let im=new Image();im.className='sc24-pose';im.alt='';im.draggable=false;im.width=w;window.courseAssets.defer(im,birdPath+name+'.png',Number(section.id.slice(1)));g.append(im);return {im,w,ax,ay,flip:flip===true}});
  return {g,draw(x,y,weights,angle=0){poses.forEach(({im,w,ax,ay,flip},i)=>{const val=weights[i]||0;im.style.opacity=String(val);if(val<=0)return;const sx=flip?-1:1;im.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+angle+'deg) scaleX('+sx+') translate('+(-ax*w)+'px,'+(-ay*w)+'px)';})}}
 }
-const bag=by(s2,'#bag2'),rim=all(s2,':scope>img').find(x=>x!==bag&&x.getAttribute('src')===bag.getAttribute('src')),
+const bag=by(s2,'#bag2'),rim=all(s2,':scope>img').find(x=>x!==bag&&window.courseAssets.path(x)===window.courseAssets.path(bag)),
  pouch=by(s2,'#pouch'),bird2=by(s2,'#sparrow2');
 const defs=svg('svg',{width:0,height:0,'aria-hidden':'true'});defs.style.cssText='position:absolute;pointer-events:none';
 const clip=svg('clipPath',{id:'sc24-bag-edge',clipPathUnits:'objectBoundingBox'});

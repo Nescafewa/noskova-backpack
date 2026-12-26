@@ -20,7 +20,7 @@ function add(b,items){
  }
 }
 function at(b,s,x,y){b.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+s+')'}
-function srcEnds(n,name){return qa('#s'+n+' img').find(i=>decodeURIComponent(i.getAttribute('src')||'').endsWith('/'+name+'.png'))}
+function srcEnds(n,name){return qa('#s'+n+' img').find(i=>decodeURIComponent(window.courseAssets.path(i)||'').replace(/\.(png|webp)$/i,'').endsWith('/'+name))}
 function direct(n,filter){return [...scene(n).children].filter(filter)}
 function directImages(n){return direct(n,n=>n.tagName==='IMG')}
 
@@ -31,7 +31,11 @@ const entries=new Map(),held=new Map(),clones=[],mobileTexts=[],oldTitles=[],cle
 const meta=(n,id)=>approved[n+':'+id];
 function affine(n,id,k=0){
  const l=meta(n,id);if(!l)return new DOMMatrix();
- const [x,y,w,h,X,Y,W,Hg,theta]=l,r=H/U, ratio=r/refH,scale=W/w;
+ let [x,y,w,h,X,Y,W,Hg,theta]=l;const r=H/U,ratio=r/refH;
+ if(n===5&&id==='album'){const shrink=Math.min(1,r*.305/216);X+=W*(1-shrink)/2;W*=shrink;Hg*=shrink;Y=350}
+ if(n===5&&id==='bird')Y-=54;
+ if(n===5&&id==='player'){X=58;Y=164;W=125;Hg=199.18*W/181.38}
+ const scale=W/w;
  return new DOMMatrix().translate(U*(X+W/2),U*(Y*ratio+Hg/2)).rotate(theta).scale(scale,Hg/h).translate(-U*(x+w/2),-U*(y+k*(r-refH)+h/2));
 }
 const fmt=m=>'matrix('+[m.a,m.b,m.c,m.d,m.e,m.f].map(x=>x.toFixed(8)).join(',')+')';
@@ -143,8 +147,37 @@ function applyApproved(){
    cleanups.push(()=>ob.disconnect());dial.append(hit);clones.push(hit)
   }
  }
+ if(!scene(7).hidden){
+   const title=q('#s7 h1.m26-text'),caption=q('#s7 p.m26-text');
+   if(title&&caption)pcss(caption,'top',(title.offsetTop+title.offsetHeight+U*18)+'px');
+ }
  if(!regFrame&&[2,4,7].includes(Number(root.dataset.scene)))regFrame=requestAnimationFrame(registeredMotion);
 }
+
+// The alpha artwork is 504 by 317. The tip is referenced in the flipped 395-unit
+// pose and follows the exact same pivot as fourthTime(), at maximum peck.
+// Use two stationary zero-size registration marks; read them only on entry or resize.
+let beadAlignment=null;
+function alignBead(dot,last){
+ if(beadAlignment)return beadAlignment;
+ const rig=q('#s4 .sc24-rig'),art=q('#s4 #sparrow4');if(!rig||!art)return null;
+ const probe=(parent,id)=>{let n=q('.'+id,parent);if(!n){n=D.createElement('i');n.className=id;n.style.cssText='position:absolute;width:0;height:0;pointer-events:none;visibility:hidden';parent.append(n);clones.push(n)}return n};
+ const target=probe(rig,'m26-beak-contact'),w=395,a=(matchMedia('(prefers-reduced-motion: reduce)').matches?0:-12)*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a);
+ const fx=101,fy=35,px=(.85-.876)*w,py=(.556-.51)*w;
+ target.style.left=(parseFloat(art.style.left)+w*.15+fx*(1-cs)+fy*sn+px*cs-py*sn)+'px';
+ target.style.top=(parseFloat(art.style.top)+w*.51+fy*(1-cs)-fx*sn+px*sn+py*cs)+'px';
+ const dw=Number.parseFloat(dot.style.width),dh=dw*(dot.naturalHeight||138)/(dot.naturalWidth||139);
+ // The artwork itself also has a CSS offset. Sample its neutral rendered box,
+ // not an approximate sibling's untransformed layout box. All writes settle in
+ // this same rAF; no intermediate position is painted.
+ dot.style.setProperty('--m26-bead-x',last+'px');dot.style.setProperty('--m26-bead-y','0px');dot.style.setProperty('--m26-bead-r','0deg');
+ const t=target.getBoundingClientRect(),b=dot.getBoundingClientRect(),m=regFind(4,'bead'),g=q('#s4 .mobile-plane.mobile-pencil');
+ if(!m||!g||scene(4).hidden)return null;
+ const scale=(root.getBoundingClientRect().width/1600)*new DOMMatrix(g.style.transform).a*new DOMMatrix(m.style.transform).a;
+ if(!(scale>0))return null;
+ return beadAlignment={x:(t.left-b.left-b.width/2)/scale-dw*.24,y:(t.top-b.top-b.height/2)/scale+dh*.42};
+}
+
 function registeredMotion(now){
  regFrame=0;if(!enabled)return;
  const item=entries.get('2:bird:m26-walker');
@@ -165,8 +198,8 @@ function registeredMotion(now){
    u=t<c?hermite(t/c,0,edge,edge*.72,slope*c):hermite((t-c)/(1-c),edge,1,slope*(1-c),0);
    const pm=planes.get('4-pencil'),local=new DOMMatrix(pm.style.transform),bx=bead[6]/bead[2],by=bead[7]/bead[3];
    const last=(baselineBead??=(parseFloat(q('#s4 #sparrow4').style.left)+395*.15-(parseFloat(dot.style.width)||41)*.64)-parseFloat(dot.style.left));
-   dot.style.setProperty('--m26-bead-x',(last+(sx-ex)*(1-u)*U/(local.a*bx))+'px');
-   dot.style.setProperty('--m26-bead-y',((sy-ey)*(1-u)*U/(local.d*by))+'px');dot.style.setProperty('--m26-bead-r',(Number(match[1]))+'deg');
+   const touch=alignBead(dot,last)||{x:0,y:0};dot.style.setProperty('--m26-bead-x',(last+(sx-ex)*(1-u)*U/(local.a*bx)+touch.x*u)+'px');
+   dot.style.setProperty('--m26-bead-y',((sy-ey)*(1-u)*U/(local.d*by)+touch.y*u)+'px');dot.style.setProperty('--m26-bead-r',(Number(match[1]))+'deg');
   }
  }
  // The finale's native journey already uses the actual viewport edge. Do not
@@ -182,7 +215,7 @@ function clearApproved(){
 }
 
 function arrange(){
- if(!enabled)return;
+ if(!enabled)return;beadAlignment=null;
  H=1600*root.clientHeight/1600; // logical portrait height set below; clientHeight is untransformed
  const h=H;
  // Cover: crop the front-facing original photograph to the bag, retaining its texture.
@@ -211,7 +244,7 @@ function arrange(){
  // Album, paper and real album page logic in one plane. Passport bag is a separate object.
  const book=plane(5,'album',2),bag5=plane(5,'passport',3),music=plane(5,'player',3),bird5=plane(5,'album-bird',4);
  add(book,[srcEnds(5,'Разворот'),q('#gSpread')]);at(book,1.27,24-193*1.27,h*.265-124*1.27);
- add(bag5,[q('#s5 .bag5-open'),q('#s5 .album-pass-art'),...direct(5,e=>e.tagName==='IMG'&&decodeURIComponent(e.getAttribute('src')||'').endsWith('/Рюкзак открыт боком.png')),q('#s5 .album-pass-btn')]);at(bag5,1.86,20-22*1.86,h*.605-488*1.86);const bagArt=q('#s5 .bag5-open'),pass=q('#s5 .album-pass-art');if(bagArt?.parentNode===bag5&&pass?.parentNode===bag5&&bagArt.nextElementSibling!==pass)bag5.insertBefore(bagArt,pass);
+ add(bag5,[q('#s5 .bag5-open'),q('#s5 .album-pass-art'),...direct(5,e=>e.tagName==='IMG'&&decodeURIComponent(window.courseAssets.path(e)||'').endsWith('/Рюкзак открыт боком.webp')),q('#s5 .album-pass-btn')]);at(bag5,1.86,20-22*1.86,h*.605-488*1.86);const bagArt=q('#s5 .bag5-open'),pass=q('#s5 .album-pass-art');if(bagArt?.parentNode===bag5&&pass?.parentNode===bag5&&bagArt.nextElementSibling!==pass)bag5.insertBefore(bagArt,pass);
  add(music,[q('#pod5')]);at(music,1.62,806-1114*1.62,h*.574-480*1.62);
  add(bird5,[q('#bird5-follow')]);at(bird5,1.18,1210-1185*1.18,h*.218+29*1.18);
  // Preserve wheel state; the card and wheel themselves use portrait-only CSS flex geometry.

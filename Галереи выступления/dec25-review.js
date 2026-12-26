@@ -7,8 +7,8 @@ const s2=q('#s2'),s3=q('#s3'),s4=q('#s4'),s5=q('#s5');
 // Compose physical contents, preserving mutual placement, clipping and animation anchors.
 for(const im of qa('#s2>img'))im.classList.add('comp-lift');
 for(const im of qa('#s4>img'))im.classList.add('comp-lift');
-const albumArt=qa('#s5>img').find(im=>decodeURIComponent(im.getAttribute('src')||'').endsWith('/Разворот.png'));albumArt?.classList.add('comp-lift');
-const deskFolder=qa('#s3>img').find(im=>decodeURIComponent(im.getAttribute('src')||'').endsWith('/Чёрная папка.png'));deskFolder?.classList.add('comp-lift');
+const albumArt=qa('#s5>img').find(im=>decodeURIComponent(window.courseAssets.path(im)||'').endsWith('/Разворот.webp'));albumArt?.classList.add('comp-lift');
+const deskFolder=qa('#s3>img').find(im=>decodeURIComponent(window.courseAssets.path(im)||'').endsWith('/Чёрная папка.png'));deskFolder?.classList.add('comp-lift');
 
 
 // Only the visible blue pencil case is a physical navigation target here.
@@ -32,7 +32,7 @@ const names=['Карандаш','Кисточка','Акрил','Игрушка 
 const cards=el('div','case-work-popover');cards.id='caseWork';cards.setAttribute('role','tooltip');cards.hidden=true;
 const title=el('h2'),im=el('img','work-image'),desc=el('p');title.id='caseWorkTitle';cards.setAttribute('aria-labelledby',title.id);im.hidden=true;cards.append(title,im,desc);d.body.append(cards);
 let opener=null,requestNo=0,mode='hover',pointerKind='mouse',hoverPoint=null,popupFrame=0;const pathName='portfolio/ds-1/Работы из пенала/',preloaded=new Map();
-function sourceFor(name){const folder=name==='Акрил'?'Краска':name,file=window.PENCIL_WORKS?.[folder];return typeof file==='string'&&file&&!/[\\/:]/.test(file)&&file!=='.'&&file!=='..'?encodeURI(pathName+folder+'/')+encodeURIComponent(file):null}
+function sourceFor(name){const reducedFile=window.BACKPACK_PENCIL_PREVIEWS?.[name==='Акрил'?'Краска':name];if(reducedFile)return encodeURI(reducedFile);if(name==="Кисточка")return "portfolio/ds-1/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D0%BD%D0%BE%D1%83%D1%82%D0%B1%D1%83%D0%BA%D0%B0/%D0%A2%D0%B2%D0%BE%D1%80%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE/20191113_183102.jpg.webp";const folder=name==='Акрил'?'Краска':name,file=window.PENCIL_WORKS?.[folder];return typeof file==='string'&&file&&!/[\\/:]/.test(file)&&file!=='.'&&file!=='..'?encodeURI(pathName+folder+'/')+encodeURIComponent(file):null}
 function prepare(name){let src=sourceFor(name);if(!src)return null;if(!preloaded.has(src)){let photo=new Image();photo.src=src;let ready=photo.decode().then(()=>photo).catch(()=>null);preloaded.set(src,ready)}return {src,ready:preloaded.get(src)}}
 function position(){if(cards.hidden||!opener?.isConnected)return;const r=opener.getBoundingClientRect(),w=cards.offsetWidth,h=cards.offsetHeight,anchorX=mode==='hover'&&hoverPoint?hoverPoint.x:r.left+r.width/2,anchorY=mode==='hover'&&hoverPoint?hoverPoint.y:r.top,above=anchorY-h-14>=8,x=Math.max(8,Math.min(innerWidth-w-8,anchorX-w/2)),belowY=mode==='hover'&&hoverPoint?anchorY+14:r.bottom+14,y=above?anchorY-h-14:Math.min(innerHeight-h-8,belowY);cards.style.left=x+'px';cards.style.top=Math.max(8,y)+'px';cards.style.setProperty('--tip-x',Math.max(15,Math.min(w-15,anchorX-x))+'px');cards.classList.toggle('below',!above)}
 function trackPointer(e){hoverPoint={x:e.clientX,y:e.clientY};if(!popupFrame)popupFrame=requestAnimationFrame(()=>{popupFrame=0;position()})}

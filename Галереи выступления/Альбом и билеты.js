@@ -9,7 +9,7 @@ const ticketEdge='M281 114 Q285 110 292 111 L327 111 Q338 111 345 116 L419 134 V
 const beakEdge='M269 94 Q285 99 295 116 L304 127 Q306 134 300 138 Q292 139 283 134 L270 123 Z';
 const paperClip=sv('clipPath',{id:'course-ticket-silhouette'});paperClip.append(sv('path',{d:ticketEdge}));defs.append(paperClip);
 // Real intact frontal pose, registered by the lower right beak point (172,82) to the pin (296,128).
-const upright=sv('image',{href:'Комплект для расстановки/Шкибик/Разворот.png',x:31.12,y:1.72,width:306.46,height:528.22,class:'intact-bird-under-tickets'});
+const upright=sv('image',{'data-course-href':'Комплект для расстановки/Шкибик/Разворот.png',x:31.12,y:1.72,width:306.46,height:528.22,class:'intact-bird-under-tickets'});
 const card=original.cloneNode();card.setAttribute('clip-path','url(#course-ticket-silhouette)');
 const group=sv('g',{class:'ticket-pair','aria-hidden':true});group.append(card,...ink);
 const biteClip=sv('clipPath',{id:'course-contact-lip'});biteClip.append(sv('path',{d:'M279 99 Q289 93 297 101 Q311 108 307 123 L301 133 Q298 141 294 140 L289 133 Q285 128 280 122Z'}));defs.append(biteClip);
@@ -22,8 +22,8 @@ for(const [offset,color] of [['0','#473536'],['.34','#32262a'],['.74','#1e1a1c']
 const contour='M116 41C147 37 168 58 173 105C176 141 165 218 149 257C143 275 135 283 111 283C87 283 58 283 43 270C31 260 34 238 37 209C42 162 52 110 70 78C85 53 98 43 116 41Z';
 const tab='M349 92Q352 89 358 92L365 102L374 117Q379 126 373 130Q362 135 355 127L349 105Z';
 const clip=sv('clipPath',{id:'bag-tab-cut'});clip.append(sv('path',{d:tab}));defs.append(clip);layer.append(defs,sv('path',{d:contour,fill:'url(#bag-inner-shading)'}));
-const charger=sv('g',{'clip-path':'url(#bag-tab-cut)'});charger.append(sv('image',{href:bag.getAttribute('src'),x:-38,y:0,width:539,height:324.333}));layer.append(charger);
-const tabSwing=sv('g',{class:'bag-tab-swing'}),cutout=sv('g',{'clip-path':'url(#bag-tab-cut)'});cutout.append(sv('image',{href:bag.getAttribute('src'),x:0,y:0,width:539,height:324.333}));tabSwing.append(cutout);layer.append(tabSwing);
+const charger=sv('g',{'clip-path':'url(#bag-tab-cut)'});charger.append(sv('image',{'data-course-href':window.courseAssets.path(bag),x:-38,y:0,width:539,height:324.333}));layer.append(charger);
+const tabSwing=sv('g',{class:'bag-tab-swing'}),cutout=sv('g',{'clip-path':'url(#bag-tab-cut)'});cutout.append(sv('image',{'data-course-href':window.courseAssets.path(bag),x:0,y:0,width:539,height:324.333}));tabSwing.append(cutout);layer.append(tabSwing);
 packArt.insertBefore(layer,q('#pocket6'));}
 const palette=[['#943d46','#fff7eb'],['#ffca72','#352818'],['#2b6570','#fff8e9'],['#e89a87','#302125'],['#3e527c','#fff8e9'],['#98cbb7','#192f2a'],['#915528','#fff8eb'],['#edd274','#322718'],['#6e4e72','#fff8e9'],['#91c6db','#172c37']];
 q('#s6 .trip-dial')?.querySelectorAll(':scope>g').forEach((segment,i)=>{const [bg,fg]=palette[i%10];segment.querySelector('path').setAttribute('fill',bg);segment.querySelector('text').setAttribute('fill',fg);segment.querySelector('text').setAttribute('font-size','17')});

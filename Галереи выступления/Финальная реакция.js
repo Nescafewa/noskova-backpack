@@ -12,11 +12,11 @@ const thread=document.createElementNS('http://www.w3.org/2000/svg','svg');
 thread.setAttribute('class','sf-thread');thread.setAttribute('viewBox','0 0 1600 900');thread.innerHTML='<path fill="none" stroke="#93785c" stroke-width="5" stroke-linecap="round"/><path fill="none" stroke="#fff2da" stroke-width="2.5" stroke-linecap="round"/>';stage.append(thread);
 const text=E('span','rx-sr');text.setAttribute('role','status');board.append(text);
 const birdRoot='Комплект для расстановки/Шкибик/';
-const walk=E('img','sf-walker'),stand=E('img','sf-observer');for(const [im,src] of [[walk,'Шаг влево 1.png'],[stand,'Разворот.png']]){im.alt='';im.draggable=false;im.decoding='async';im.src=birdRoot+src;stage.append(im)}
-const assets={};for(const [key,name] of Object.entries({left1:'Шаг влево 1.png',left2:'Шаг влево 2.png',right1:'Шаг вправо 1.png',right2:'Шаг вправо 2.png',grab:'Захват нитки.png'})){let im=new Image();im.src=birdRoot+name;assets[key]=im}
-const pair=[...scene.querySelectorAll(':scope>img')].find(im=>decodeURIComponent(im.getAttribute('src')||'').endsWith('/Пара носков.png'));
+const walk=E('img','sf-walker'),stand=E('img','sf-observer');for(const [im,src] of [[walk,'Шаг влево 1.png'],[stand,'Разворот.png']]){im.alt='';im.draggable=false;im.decoding='async';window.courseAssets.defer(im,birdRoot+src,7);stage.append(im)}
+const assets={};for(const [key,name] of Object.entries({left1:'Шаг влево 1.png',left2:'Шаг влево 2.png',right1:'Шаг вправо 1.png',right2:'Шаг вправо 2.png',grab:'Захват нитки.png'})){let im=new Image();window.courseAssets.defer(im,birdRoot+name,7);assets[key]=im}
+const pair=[...scene.querySelectorAll(':scope>img')].find(im=>decodeURIComponent(window.courseAssets.path(im)||'').endsWith('/Пара носков.webp'));
 const sock=E('img','sf-sock movable-sock'),sockBottom=E('img','sf-sock stationary-sock');
-for(const im of [sockBottom,sock]){im.alt='';im.draggable=false;im.src='Комплект для расстановки/Предметы/Один носок.png';stage.insertBefore(im,thread);im.hidden=true}
+for(const im of [sockBottom,sock]){im.alt='';im.draggable=false;window.courseAssets.defer(im,'Комплект для расстановки/Предметы/Один носок.png',7);stage.insertBefore(im,thread);im.hidden=true}
 const moving=E('canvas','sf-return-canvas'),restBird=E('canvas','sf-rest-canvas');moving.width=444;moving.height=276;restBird.width=restBird.height=512;
 for(const c of [moving,restBird]){c.hidden=true;stage.append(c)}stage.insertBefore(thread,moving);
 const mc=moving.getContext('2d'),rc=restBird.getContext('2d');
@@ -43,7 +43,7 @@ function turnCrouched(progress){mc.clearRect(0,0,444,276);const im=assets.grab,k
 
 
 // Decode before the first moving frame; retry a transient local-server or decoder failure.
-function ready(im){if(im.complete&&im.naturalWidth)return im.decode().catch(()=>{});return im.decode().catch(()=>{if(im.naturalWidth)return;const url=new URL(im.getAttribute('src'),document.baseURI);url.searchParams.set('frame-retry',String(Date.now()));im.src=url.href;return im.decode()})}
+function ready(im){if(im.complete&&im.naturalWidth)return im.decode().catch(()=>{});return im.decode().catch(()=>{if(im.naturalWidth)return;const url=new URL(window.courseAssets.path(im),document.baseURI);url.searchParams.set('frame-retry',String(Date.now()));im.src=url.href;return im.decode()})}
 
 const clamp=n=>Math.max(0,Math.min(1,n)),smooth=n=>(n=clamp(n),n*n*(3-2*n));
 const APPROACH=1750,GRAB=2240,TURN=2700,END_BIRD=6300,TAIL_END=8475,RETURN_START=TAIL_END+1000;
