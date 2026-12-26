@@ -1,0 +1,31 @@
+/* Only the album and the travelling tickets. The source artwork stays untouched. */
+.album-intro{position:absolute;left:12.3%;top:9%;width:31.6%;height:74.2%;padding:20px 8px 18px 8px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;color:#241e1b;overflow:hidden;font:24px/1.24 Georgia,serif}
+.album-intro[hidden]{display:none}.album-intro span{font:700 13px/1.15 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5a5049}
+.album-intro h2{margin:0;font:700 48px/.96 Georgia,serif;letter-spacing:-.05em}.album-intro h2 i{font-weight:400}
+.album-intro p{margin:2px 0;max-width:29ch}.album-intro small{font:16px/1.29 Georgia,serif;max-width:33ch;color:#4e443b;border-top:1px solid #84776c70;padding-top:12px}
+.album-old{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;clip-path:inset(8% 17.5% 16% 12% round 5px)}.album-old *{pointer-events:none!important}
+.album-pass-btn{display:none;position:absolute;left:50px;top:539px;width:171px;height:166px;border:0;background:none;color:#342521;cursor:pointer;z-index:3}
+#s5[data-album-end=true] .album-pass-btn{display:block}.album-pass-btn:focus-visible,#pocket6:focus-visible{outline:4px dashed #863f23;outline-offset:5px;border-radius:12px}
+.album-pass-btn svg{position:absolute;inset:-12%;width:124%;height:124%;overflow:visible;filter:drop-shadow(0 1px 1px #fff5e3);animation:album-rays 1.9s ease-in-out infinite}
+#s5[data-album-end=true] .album-pass-art{animation:album-nudge 1.9s ease-in-out infinite}
+@keyframes album-nudge{0%,18%,42%,100%{translate:0;rotate:0deg}24%{translate:-2px 0;rotate:-2.5deg}29%{translate:2px 0;rotate:2.5deg}34%{translate:-1.5px 0;rotate:-1deg}}
+@keyframes album-rays{0%,50%,100%{opacity:.27;scale:.97}27%{opacity:.95;scale:1.04}}
+#s6 #bird6{filter:none!important;overflow:visible}
+.ticket-pair{transform-box:view-box;transform-origin:296px 128px;animation:ticket-rock 3.8s cubic-bezier(.42,0,.58,1) infinite alternate}
+@keyframes ticket-rock{from{transform:rotate(-3.2deg)}to{transform:rotate(3.2deg)}}
+#s6 .trip-widget{width:845px;height:460px;right:43px;top:17px;gap:33px}
+#s6 .trip-wheel{width:450px}#s6 .trip-copy{width:328px;transform:translate(-13px,40px) rotate(-3deg)}
+#s6 .trip-result{color:#302318}
+#pack6.trip-ready .motion-vibes{animation:album-rays 1.9s ease-in-out infinite}
+#pack6.trip-ready .pocketFold{animation:album-nudge 1.9s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#s6 .ticket-pair,#s5 .album-pass-art,#s5 .album-pass-btn svg,#s6 #pack6.trip-ready .motion-vibes,#s6 #pack6.trip-ready .pocketFold{animation:none!important}#s6 #pack6.trip-ready .motion-vibes{opacity:.85}}
+
+.album-fold-light{position:absolute;top:9%;height:74.2%;width:3%;z-index:4;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent 0%,#32272035 36%,#f8efda85 62%,transparent 100%);border-radius:48%;filter:blur(1.5px)}
+
+/* 25 Dec: intact feathers and still cloth, only the small pull responds. */
+#pack6 .pocketFold,#pack6 .motion-vibes{display:none!important}
+#pack6 .bag-detail-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#pack6 .bag-tab-swing{transform-box:view-box;transform-origin:353px 92px}
+#pack6.moving .bag-tab-swing,#pack6:has(#pocket6:hover) .bag-tab-swing,#pack6:has(#pocket6:focus-visible) .bag-tab-swing,#pack6.trip-ready .bag-tab-swing{animation:bag-tab-breathe 2.8s ease-in-out infinite}
+@keyframes bag-tab-breathe{0%,65%,100%{transform:rotate(0deg)}22%{transform:rotate(-6deg)}42%{transform:rotate(3.5deg)}54%{transform:rotate(-1.3deg)}}
+@media(prefers-reduced-motion:reduce){#pack6 .bag-tab-swing{animation:none!important}}

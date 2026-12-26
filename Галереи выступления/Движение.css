@@ -1,0 +1,52 @@
+/* Утверждённая сцена, декабрь. Emil: animate / choreograph / interrupt-ui. */
+:root{--em-ease:cubic-bezier(.22,1,.36,1);--desk-pointer:url("../media/cursor-fbae6f74988d50.svg") 2 2,auto}
+.g-screen,.g-screen *,.g-view.is-desk,.g-view.is-desk *{cursor:var(--desk-pointer)}
+.g-spread{left:193px;top:194px;width:1215px;perspective:2400px}
+.g-page[hidden]{display:none!important}.g-spread.panorama .g-page:first-child{left:12.3%;width:69.9%}
+.g-leaf{pointer-events:none;z-index:3;position:absolute;top:7%;height:78%;width:35%;transform-style:preserve-3d}
+.g-leaf.fwd{left:47.3%;transform-origin:left center}.g-leaf.rev{right:52.7%;transform-origin:right center}
+.g-face{position:absolute;inset:0;background:#ebe3d1;backface-visibility:hidden;overflow:hidden;box-shadow:0 0 6px #473a2850}
+.g-face:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#57432635,transparent 16%,transparent 85%,#8c7b5f20)}
+.g-face.back{transform:rotateY(180deg)}.g-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.g-view.is-book{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0;margin:0}
+.g-view.is-book figure img{cursor:zoom-out}
+#pod5{left:1114px;top:480px}
+#pod5 .pod-screen{display:flex;align-items:center;justify-content:center;gap:0}
+#pod5 .pod-buttons{display:grid;align-items:center;justify-items:center;gap:4px}
+#pod5 #trackName,#pod5 #pick5,#mobPick{display:none}
+#pod5 #toggleTrack{font:700 35px/.9 system-ui;background:transparent;border:0;min-width:44px;height:37px;color:#fff4d4;text-shadow:0 1px 2px #111}
+#pod5 #vol5{width:106px;height:18px;accent-color:#ffe4a8}
+#mobilePod{flex-direction:column;gap:2px}#mobilePod>span{display:none}
+#mobilePod #mobPlay{font-size:26px;min-width:48px}#mobilePod #mobVolume{max-width:140px}
+#pod5{pointer-events:none}#pod5 .pod-screen{pointer-events:auto}
+.g-spread .g-pages{z-index:4}.g-spread .g-pages button{min-width:44px;min-height:44px}
+.motion-vibes{position:absolute;left:47%;top:0;width:49%;height:52%;pointer-events:none;opacity:0;overflow:visible}
+#pack6.moving .motion-vibes{animation:comic-vibe .75s ease-out both}
+@keyframes comic-vibe{0%,100%{opacity:0;transform:scale(.94)}22%,68%{opacity:.88;transform:scale(1)}}
+#s4 .inventory-layer{position:absolute;border:0;background:transparent;padding:0;clip-path:var(--area);outline:none;cursor:default;transition:transform 160ms var(--em-ease),filter 160ms ease-out}
+#s4 .inventory-layer img{inset:0;width:100%;height:100%;pointer-events:none}
+@media(hover:hover) and (pointer:fine){#s4 .inventory-layer:hover{transform:translateY(-2px) rotate(.45deg);filter:brightness(1.14) saturate(1.06)}}
+#s4 .inventory-layer:focus-visible{filter:brightness(1.18) drop-shadow(0 0 5px #fff0b8)}
+#s6 .tickets-art{position:absolute;pointer-events:none}
+#s7 .end-bird{position:absolute;left:0!important;top:0!important;transform-origin:left top;pointer-events:none}
+#s7 .thread-art{position:absolute;inset:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#pack6.moving .motion-vibes{animation:none;opacity:.7}#s4 .inventory-layer{transition:none;transform:none!important}.g-leaf{display:none}}
+/* Emil: hinge attached to the base, reversible at any point. */
+#s3 .g-desk{pointer-events:none;perspective:1600px}
+#s3 .g-desk>.g-device{clip-path:polygon(0 71%,100% 71%,100% 100%,0 100%);opacity:0;transition:opacity 240ms}
+#s3 .g-hinge{position:absolute;inset:0;transform-origin:50% 71.3%;transform-style:preserve-3d;transform:rotateX(-96deg);opacity:0;transition:transform 560ms var(--em-ease),opacity 170ms}
+#s3 .g-hinge>.g-device{clip-path:polygon(0 0,100% 0,100% 71.7%,0 71.7%)}
+#s3 .g-hinge .g-screen{pointer-events:none}
+#s3 .g-closed-art{pointer-events:none;transition:opacity 240ms}
+#s3[data-lid="open"] .g-desk>.g-device,#s3[data-lid="open"] .g-hinge{opacity:1}
+#s3[data-lid="open"] .g-hinge{transform:rotateX(0)}
+#s3[data-lid="open"] .g-screen,#s3[data-lid="open"] .g-lid{pointer-events:auto}
+#s3[data-lid="open"] .g-closed-art{opacity:0}
+#s3 .g-lid{visibility:hidden}
+#s3[data-lid="open"] .g-lid{visibility:visible}
+#bird3-follow,#bird5-follow{position:absolute;pointer-events:none;transform:scaleX(-1)}
+#s7 .final-copy{max-width:780px;font-size:57px;line-height:1.09}
+#s7 .final-beat{display:block;margin-top:14px;font-size:.78em;line-height:1.12}
+#s7:not([hidden]) .final-beat{animation:final-reveal 260ms var(--em-ease) 1s both}
+@keyframes final-reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#s3 .g-closed-art,#s3 .g-hinge,#s3 .g-desk>.g-device{transition:none}#s7:not([hidden]) .final-beat{animation:final-cut 1ms steps(1,end) 1s both}@keyframes final-cut{from{opacity:0}to{opacity:1}}}

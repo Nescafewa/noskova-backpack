@@ -1,0 +1,16 @@
+/* A single, keyboard-navigable local presentation. The printed art stays intact. */
+main>section[hidden]{display:none!important}
+#coverCanvas{display:block;width:100%;height:100%;object-fit:contain}
+#s1{background:#2f201b}
+#coverFlap{position:absolute;left:43%;top:18%;width:51%;height:76%;border:0;background:none;cursor:pointer;border-radius:32%}
+#coverFlap:focus-visible{outline:4px solid #fcf0ca;outline-offset:-4px}
+
+#sceneCurtain{position:fixed;inset:0;background:#221b17;opacity:0;pointer-events:none;z-index:101}
+#deckNav{position:fixed;inset:auto max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) auto;display:flex;align-items:center;gap:3px;color:#fff7e6;background:rgba(60,46,37,.92);border-radius:26px;padding:1px 4px;box-shadow:0 2px 10px #1c140f26;z-index:9;font:13px/1 system-ui,sans-serif}
+#deckNav button{border:0;color:inherit;background:transparent;cursor:pointer;width:42px;min-height:40px;border-radius:99px;font:26px/1 Georgia,serif;padding:0}
+#deckNav button:focus-visible{outline:3px solid #88e2ff;outline-offset:2px}
+#deckNav button:disabled{opacity:.3;cursor:default}#deckNav span{padding:0 2px;min-width:33px;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:650px){#deckNav{bottom:max(64px,env(safe-area-inset-bottom))}#deckNav button{min-height:44px;width:44px}}
+@media (max-height:420px) and (orientation:landscape){#deckNav{bottom:4px;right:4px}#deckNav button{min-height:32px;width:35px}}
+/* Keep button keyboard rings, not a frame around programmatic heading focus. */
+main section[tabindex="-1"]:focus, main h1[tabindex="-1"]:focus{outline:none}

@@ -1,0 +1,29 @@
+/* Motion only: keep the original surface, folder and six drawings. */
+#s4 .sc24-peck { left:947px; top:654px; width:63px; height:53px; z-index:2; color:inherit; filter:drop-shadow(0 0 1.8px #fff5be) drop-shadow(0 0 4px #ffc777a8); }
+#s4[data-sc24-phase="peck"] .sc24-peck{opacity:.9;animation:bb-bolt 2.5s ease-in-out infinite}
+#s4[data-sc24-phase="peck"] .dec25-folder-art{animation:bb-album-nudge 2.5s ease-in-out infinite;transform-origin:82% 63%}
+@keyframes bb-album-nudge {0%,7%,19%,100%{translate:0 0;rotate:0deg}10%{translate:1px .3px;rotate:.22deg}13%{translate:-1.1px -.1px;rotate:-.2deg}16%{translate:.45px 0;rotate:.07deg}}
+@keyframes bb-bolt {0%,45%,100%{opacity:.4}14%{opacity:.95}}
+.bb-frame {position:absolute;left:12.3%;top:9%;width:69.9%;height:74.2%;z-index:3;pointer-events:none;overflow:hidden;border-radius:5px;isolation:isolate}
+.bb-half,.bb-leaf,.bb-leaf-face {position:absolute;top:0;width:50%;height:100%;pointer-events:none;overflow:hidden}
+.bb-left{left:0}.bb-right{right:0}
+.bb-leaf {overflow:visible;transform-style:preserve-3d;will-change:transform;z-index:2}
+.bb-leaf-front,.bb-leaf-back{inset:0;width:100%;border-radius:0 3.5% 3% 0;backface-visibility:hidden;background:linear-gradient(90deg,#e5ded0,#fbf7ed 13%,#faf6ec 90%,#e7decf);clip-path:inset(0 round 3px)}
+.bb-leaf-back{transform:rotateY(180deg);border-radius:3% 0 0 3%}
+.bb-paper-shadow{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#43332212,transparent 40%,#fffcf532 64%,#59442b38);border-radius:inherit;z-index:1}
+.bb-frame .bb-copy{position:absolute;inset:0;width:200%;height:100%;pointer-events:none}
+.bb-frame .bb-copy>*{pointer-events:none!important}
+.bb-spine-shadow{position:absolute;top:0;height:100%;width:13%;z-index:1;background:linear-gradient(90deg,transparent,#372a202e 90%,#372a2010);pointer-events:none}
+@media(prefers-reduced-motion:reduce){#s4[data-sc24-phase="peck"] .sc24-peck,#s4[data-sc24-phase="peck"] .dec25-folder-art{animation:none!important}#s4[data-sc24-phase="peck"] .sc24-peck{opacity:.8}.bb-frame{display:none}}
+
+/* Scene labels are viewport-positioned so a small phone can read them. */
+.dec25-item-label:not([hidden]){display:block;position:fixed;z-index:60;line-height:1.2;pointer-events:none;background:#fff8e9;color:#392820;border:1px solid #8b7259;border-radius:8px;box-shadow:0 3px 10px #28190f38;padding:5px 10px;font:600 clamp(13px,1vw,16px)/1.2 system-ui,sans-serif;white-space:nowrap}
+#s4 .dec25-bird-label-hit{position:absolute;z-index:3;left:0;top:0;width:395px;height:248.44px;transform-origin:0 0;clip-path:polygon(99% 2%,76% 36%,66% 65%,63% 80%,68% 92%,49% 98%,55% 82%,45% 77%,31% 97%,38% 83%,29% 75%,18% 83%,17% 89%,5% 79%,1% 65%,3% 48%,14% 27%,24% 17%,36% 12%,55% 15%,61% 19%,75% 17%,95% 2%);background:transparent;border:0;padding:0;cursor:help;box-shadow:none}
+#s4 .sc24-items path{cursor:help}#s4 .sc24-items path:focus-visible{fill-opacity:.23;stroke:#fff5cf;stroke-width:1;stroke-opacity:.85}
+
+/* Mac · use the authenticated original paper on the recto, verso and stationary pages. */
+#s5 .bb-frame{border-radius:0}
+#s5 .bb-leaf-front,#s5 .bb-leaf-back{background:transparent;border-radius:0;clip-path:none}
+#s5 .bb-frame .bb-paper-shadow{background:linear-gradient(90deg,transparent 48%,#38271a16);border:0}
+#s5 .bb-frame .bb-spine-shadow{display:none}
+#s5 .bb-frame .bb-copy>.bb-original-paper{display:block;opacity:1;box-shadow:none;border:0;border-radius:0}

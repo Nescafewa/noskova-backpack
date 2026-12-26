@@ -1,0 +1,18 @@
+/* Сцены с вещами: исходные фото не редактируются. */
+#s2 .sc24-rig,#s4 .sc24-rig {position:absolute;inset:0;pointer-events:none}
+#s2 .sc24-pose,#s4 .sc24-pose {position:absolute;left:0;top:0;max-width:none;pointer-events:none;opacity:0;transform-origin:0 0;will-change:transform,opacity}
+#s2 .sc24-hit,#s4 .sc24-hit {position:absolute;display:block;padding:0;border:0;border-radius:17px;background:transparent;cursor:pointer;appearance:none;box-shadow:none;color:inherit}
+#s2 .sc24-hit:focus-visible,#s4 .sc24-hit:focus-visible {outline:3px dashed #8b5441;outline-offset:5px}
+#s2 .sc24-hit {left:650px;top:495px;width:510px;height:150px}
+#s4 .sc24-hit {left:899px;top:648px;width:132px;height:113px;z-index:4;transform:rotate(-8deg)}
+#s4 .sc24-items {position:absolute;overflow:visible;pointer-events:none}
+#s4 .sc24-items path {fill:#fff8e7;fill-opacity:0;stroke:none;pointer-events:visiblePainted;cursor:pointer;transition:fill-opacity .16s}
+#s4 .sc24-items path:hover,#s4 .sc24-items path:focus-visible,#s4 .sc24-items path.touch {fill-opacity:.19;outline:none}
+#s4 .rain-window {left:929px!important}
+#s4 .rain-window .drops {animation:sc24-rain .94s linear infinite}
+#s4 .rain-window .drops.far {animation-duration:1.53s;animation-delay:-.63s}
+@keyframes sc24-rain {from{transform:translateY(-54px)}to{transform:translateY(0)}}
+#s4 .sc24-b {position:absolute;pointer-events:none}
+#s4 .sc24-peck {position:absolute;left:943px;top:663px;width:47px;height:39px;color:#423d31;opacity:0;pointer-events:none;transition:opacity .18s}
+#s4[data-sc24-phase="peck"] .sc24-peck {opacity:.77}
+@media(prefers-reduced-motion:reduce){#s4 .rain-window .drops{animation:none!important}#s4 .sc24-items path,#s4 .sc24-peck{transition:none}}

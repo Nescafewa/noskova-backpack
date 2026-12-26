@@ -1,0 +1,47 @@
+/* Additional local controls; preserve the existing still art and staged scale. */
+.u23-sheet { color:#352d28;display:none;box-sizing:border-box;position:fixed;inset:0;margin:auto;max-width:96vw;max-height:95dvh;overscroll-behavior:contain;font:500 16px/1.35 system-ui,sans-serif;}
+.u23-sheet[open]{display:flex}
+.u23-sheet::backdrop{background:rgba(21,17,15,.76)}
+.u23-sheet button,.u23-game-icon,.u23-pencil-hit{appearance:none;-webkit-appearance:none;font:inherit;cursor:pointer}
+.u23-sheet button:focus-visible,.u23-game-icon:focus-visible,.u23-pencil-hit:focus-visible{outline:3px solid #168bcd;outline-offset:3px}
+.u23-round,.u23-restart{border:1px solid #cbbfae;color:#352d28;background:#f7f2e9;min-width:44px;min-height:44px;border-radius:24px;display:inline-grid;place-items:center;line-height:1}
+.u23-round{font-size:24px!important}.u23-round:disabled{opacity:.35;cursor:default}
+#u23-polaroid{width:min(720px,90vw,calc(80dvh * .92));height:auto;flex-direction:column;overflow:visible;background:none;border:none;align-items:center;gap:13px;padding:0}
+#u23-polaroid>.u23-round{position:absolute;right:-12px;top:-12px;box-shadow:0 2px 8px #1a171333}
+.u23-print{margin:0;box-sizing:border-box;width:100%;background:#fcfaf3;padding:clamp(10px,2.6vw,26px) clamp(10px,2.6vw,26px) 0;box-shadow:0 12px 45px #08070677;transform:rotate(-.8deg)}
+.u23-print>img{display:block;width:100%;height:min(59dvh,65vw);position:static;object-fit:contain;background:#e2dccf}
+.u23-print>figcaption{text-align:center;font:italic 600 clamp(23px,3.6vw,36px)/1.2 Georgia,serif;letter-spacing:-.035em;padding:clamp(12px,2.8vh,26px) 4px clamp(15px,3.8vh,32px);color:#433a35}
+.u23-photo-controls{display:flex;gap:12px;align-items:center}.u23-counter{color:white;font-size:14px;font-variant-numeric:tabular-nums}
+.u23-wall-caption{position:absolute;z-index:1;left:8%;right:8%;top:79.1%;height:14.8%;display:grid;align-items:center;text-align:center;pointer-events:none;color:#524137;font:italic 600 15px/1.05 Georgia,serif;transform:rotate(-2deg)}
+#u23-game{width:min(400px,92vw);height:auto;border:1px solid #b3aa93;border-radius:20px;padding:24px;flex-direction:column;background:#f6f0de;gap:14px;box-shadow:0 15px 56px #16110c66}
+#u23-game header{position:relative;padding-right:45px}
+.u23-app{font-size:10px;font-weight:750;letter-spacing:.15em;color:#66594d}
+#u23-game h2{font:600 clamp(23px,5.6vw,32px)/1.08 Georgia,serif;margin:6px 0 0;color:#332d29}
+#u23-game header .u23-round{position:absolute;right:-9px;top:-9px}
+.u23-game-status{margin:0;font-size:15px;min-height:1.4em}
+.u23-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(100%,49dvh);align-self:center}
+.u23-cell{aspect-ratio:1;min-height:42px;box-sizing:border-box;display:grid;place-items:center;padding:0;border:1px solid #b9aa94;border-radius:9px;background:#fffdf5;color:#34454b;font:600 clamp(27px,7vh,48px)/1 Georgia,serif!important}
+.u23-cell:not([aria-disabled=true]):hover{background:#e8ddc1}
+.u23-cell[data-mark=O]{color:#895136}.u23-cell.u23-win{background:#e7eccc;border-color:#798557}
+.u23-restart{align-self:center;min-height:44px;padding:8px 20px;font-weight:650!important}
+.u23-game-icon{position:absolute;top:10px;right:15px;background:#303e45;color:#fff1d6;border:1px solid #9eabac;border-radius:9px;display:grid;justify-items:center;gap:4px;padding:5px 9px;min-width:70px}
+.u23-game-icon>svg,.u23-mobile-game>svg{width:23px;height:23px}
+.u23-game-icon>span{font:600 10px/1 system-ui;letter-spacing:0}
+.u23-game-icon:hover{background:#42535c}
+.u23-mobile-game{display:inline-flex;align-items:center;gap:5px}
+#s3 #bird3-follow{top:367px!important}
+#s3 .u23-pencil-hit{height:150px;position:absolute;z-index:2;background:none;padding:0;border:0;border-radius:25px}
+.u23-prompt,.u23-rays{display:none;pointer-events:none}
+.u23-all-folders .u23-prompt{display:block;position:absolute;right:14%;bottom:-12px;color:#422c21;background:#fff6d9;border:1.5px solid #604f40;box-shadow:2px 3px 0 #33291f44;border-radius:16px;padding:8px 14px;font:700 19px/1.2 system-ui}
+.u23-all-folders .u23-rays{display:block;position:absolute;width:100%;height:100%;inset:0;animation:u23-ink 2.4s ease-in-out infinite}
+.u23-all-folders .u23-pencil-art{animation:u23-shiver 2.4s ease-in-out infinite;transform-origin:50% 74%}
+@keyframes u23-shiver{0%,17%,100%{transform:rotate(0)}4%{transform:rotate(-1deg)}8%{transform:rotate(1deg)}12%{transform:rotate(-.55deg)}}
+@keyframes u23-ink{0%,64%,100%{opacity:.56}20%,40%{opacity:1}}
+@media(max-height:450px){#u23-game{padding:10px 20px;gap:5px}.u23-grid{width:min(100%,48dvh)}#u23-polaroid{gap:5px}.u23-print>img{height:54dvh}.u23-print>figcaption{padding:4px}.u23-photo-controls .u23-round{min-height:36px}}
+@media(prefers-reduced-motion:reduce){.u23-all-folders .u23-pencil-art,.u23-all-folders .u23-rays{animation:none}}
+
+
+/* Comic ink on both ends of the real case; readable against the desktop photograph. */
+#s3.u23-all-folders .u23-rays{overflow:visible;filter:drop-shadow(0 0 3px #fff4a9) drop-shadow(0 0 6px #f2ae5490);animation-duration:1.95s}
+#s3.u23-all-folders .u23-pencil-art{animation-duration:1.95s}
+@media(prefers-reduced-motion:reduce){#s3.u23-all-folders .u23-rays,#s3.u23-all-folders .u23-pencil-art{animation:none}}

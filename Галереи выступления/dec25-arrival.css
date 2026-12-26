@@ -1,0 +1,15 @@
+/* Arrival: source photograph is the very first scene; never expose the bare table while the cast decodes. */
+main:not([data-scene]),main[data-scene="1"],main #s1{background:#a97b53 url("../layers/ds-1/01/Стол и рюкзак.png") center/100% 100% no-repeat}
+main #s1 #coverFlap{left:64.8%;top:37%;width:10%;height:23%;border-radius:40%;z-index:3;touch-action:manipulation}
+
+
+#s1 #coverCanvas{position:absolute;inset:0;pointer-events:none;z-index:1}
+#s1 .arrival-flight{position:absolute;pointer-events:none;transform-origin:0 0;will-change:transform;z-index:2;left:0;top:0;width:18.54%;aspect-ratio:1}
+#s1 .arrival-flight[hidden],#s2 .arrival-walker[hidden]{display:none!important}
+#s2 .arrival-walker{position:absolute;left:0;top:0;width:399px;aspect-ratio:446/267;pointer-events:none;transform-origin:98.3% 25.9%;will-change:transform}
+#s2 .arrival-arrow{position:absolute;inset:auto;left:723px;top:441px;width:72px;height:63px;pointer-events:none;z-index:2;color:#9e3f30;filter:drop-shadow(0 1px 1px #fff0ca);transform:rotate(-4deg)}
+#s2[data-busy] .arrival-arrow{opacity:0;transition:opacity 100ms}
+#s2 .arrival-arrow path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#s2 .sc24-hit {z-index:3}
+
+@media(prefers-reduced-motion:reduce){#s2 .arrival-arrow{transition:none!important}}

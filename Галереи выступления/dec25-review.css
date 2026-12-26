@@ -1,0 +1,238 @@
+
+/* 25 Dec, targeted review: keep Light Mac and physical object navigation. */
+#deckNav{right:max(12px,calc((100vw - min(100vw,100dvh * 16 / 9)) / 2 + 3.2vw));bottom:max(12px,calc((100dvh - min(100dvh,100vw * 9 / 16)) / 2 + 5.1vh));opacity:.4;transition:opacity 180ms ease}
+#deckNav:hover,#deckNav:focus-within{opacity:1}
+@media(max-width:680px) and (orientation:portrait){#deckNav{right:12px;bottom:max(60px,env(safe-area-inset-bottom));opacity:.68}}
+#s1 #coverFlap::after,#s1 #coverFlap::before{content:none!important;display:none!important}
+#s1 #coverFlap{background:transparent!important;box-shadow:none!important;pointer-events:auto}
+#s1 .mac-sense{left:1017px;top:338px;width:198px;height:152px}
+#s1.mac-landed .mac-latch-patch{animation:course-latch-wiggle 1.25s ease-in-out infinite}
+@keyframes course-latch-wiggle{0%,59%,100%{transform:none}11%{transform:rotate(-1.75deg)}22%{transform:rotate(1.6deg)}33%{transform:rotate(-1deg)}46%{transform:rotate(.55deg)}}
+#s2 .mac-sense{left:595px;top:449px;width:238px;height:157px;z-index:2}
+#s2:not([data-busy]) #pouch{animation:object-vibrate 1.75s ease-in-out infinite;transform-origin:75% 67%}
+@keyframes object-vibrate{0%,42%,100%{rotate:0deg}8%{rotate:-.7deg}16%{rotate:.7deg}24%{rotate:-.55deg}32%{rotate:.3deg}}
+#s2 .object-hover{position:absolute;border:0;padding:0;background:none;z-index:2;cursor:help}
+#s2 .object-hover:focus-visible{outline:3px solid #0066cc;border-radius:8px}
+#s2 .object-hover:hover,#s2 .object-hover:focus-visible{background:#fff9e414}
+#s2 #bird2-idle{position:absolute;left:71px;top:420px;width:420px;height:420px;pointer-events:none;z-index:1}
+#s2[data-busy] #bird2-idle{display:none}
+#s2[data-busy] .object-hover{pointer-events:none}
+#s3 .g-desk{left:110px;width:905px;top:235px}
+#s3 .u23-game-icon{width:98px;min-height:70px;top:9px;right:14px;gap:3px;padding:5px;color:#15436c;background:linear-gradient(145deg,#fff,#d8edff);box-shadow:0 2px 4px #16304a26}
+#s3 .u23-game-icon>svg{width:53px;height:37px}
+#s3 .u23-game-icon>span{font-size:11px}
+#s3 .game-tip{position:absolute;right:126px;top:19px;display:flex;align-items:center;gap:5px;color:#075eaa;font:700 15px/1.2 var(--mac-font);pointer-events:none}
+#s3 .game-tip svg{width:35px;height:18px}
+#s3 .g-screen:not(:has(.u23-game-icon:enabled)) .game-tip{display:none}
+#s3 .u23-rays{scale:1.1 1.3}
+.g-view figure{position:relative;min-height:0}
+.g-view figure>.g-nav-side{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:52px;height:64px;border-radius:14px;background:#ffffffec;color:#1d1d1f;font:600 30px/1 system-ui;box-shadow:0 2px 12px #17283d30}
+.g-view figure>.g-nav-side.prev{left:12px}.g-view figure>.g-nav-side.next{right:12px}
+.g-view figure>.g-nav-side:disabled{opacity:.27}
+.g-view figure>img{padding-inline:60px;cursor:pointer}
+.g-view figure>.g-thumbnails{position:absolute;inset:0;overflow:auto;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));grid-auto-rows:160px;gap:14px;align-content:start;background:#e9edf1}
+.g-view .g-thumbnails[hidden],.g-view figure>[hidden],.g-view .g-grid-back[hidden]{display:none!important}
+.g-view .g-thumb{display:grid;grid-template-rows:minmax(0,1fr) 18px;padding:7px;gap:3px;overflow:hidden;min-height:0;text-align:center;border-radius:11px}
+.g-view .g-thumb img{position:static;width:100%;height:100%;object-fit:contain;padding:0;pointer-events:none}
+.g-view .g-thumb span{color:#505661;font-size:12px}
+.g-view footer{justify-content:space-between}
+.g-view:not(.g-grid-mode) footer .g-grid-back[hidden]+span{margin:auto}
+@media(max-width:680px){.g-view figure>.g-thumbnails{padding:10px;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:130px}.g-view figure>.g-nav-side{width:44px;height:50px}.g-view figure>.g-nav-side.prev{left:4px}.g-view figure>.g-nav-side.next{right:4px}.g-view figure>img{padding-inline:49px}}
+#s4 .rain-window .drops{animation-duration:2.2s!important;transform:none}
+#s4 .rain-window .drops.far{animation-duration:3.2s!important;opacity:.6}
+#s4 .garland{position:absolute;left:925px;top:205px;width:625px;height:78px;pointer-events:none;overflow:visible}
+#s4 .garland .bulb{pointer-events:auto;cursor:default}
+#s4 .garland .bulb .shine{opacity:.22;transition:opacity 200ms ease;animation:bulb-breathe 3.8s ease-in-out infinite alternate}
+#s4 .garland .bulb:hover .shine{opacity:.95;animation:none}
+@keyframes bulb-breathe{0%,25%{opacity:.20}80%,100%{opacity:.66}}
+#caseWork{width:min(450px,90vw);max-height:90dvh;padding:17px;border:1px solid var(--mac-line);border-radius:20px;color:var(--mac-ink);background:var(--mac-shell);box-shadow:0 22px 80px #16283a44;font-family:var(--mac-font)}
+#caseWork::backdrop{background:#141b254d;backdrop-filter:blur(3px)}
+#caseWork header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#caseWork h2{margin:0;font-size:21px}
+#caseWork .work-image{position:static;display:block;width:100%;max-height:51dvh;object-fit:contain;border-radius:10px;background:#f0f3f7}
+#caseWork .work-image[hidden]{display:none}
+#caseWork p{margin:10px 0 0;color:#53545a;line-height:1.45}
+#caseWork button{border:1px solid #d3d8df;min-width:44px;min-height:44px;border-radius:50%;background:white;color:#1d1d1f;font:23px system-ui;cursor:pointer}
+#s4 .case-mobile{display:none}
+@media(max-width:680px) and (orientation:portrait){body:has(main[data-scene="4"]) .case-mobile{position:fixed;bottom:12px;left:8px;right:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;z-index:10}.case-mobile button{min-height:44px;background:#fff;border:1px solid #cbd2db;border-radius:14px;padding:6px 10px;font:600 13px var(--mac-font);color:#1d1d1f}}
+#pod5 .pod-screen{left:31.65%;top:17.4%;width:25.75%;height:21.3%;border-radius:10px!important;transform:rotate(-17deg);border:0!important;box-shadow:inset 0 0 6px #363d4a24;overflow:hidden;background:#f4f6f8;gap:7px;padding:9px!important}
+#pod5 .pod-title{width:100%;height:20px;overflow:hidden;display:block}
+#pod5 #trackName{display:block!important;white-space:nowrap;overflow:visible;width:max-content;max-width:none;text-overflow:clip;font-size:16px;animation:track-scroll 7s linear infinite}
+@keyframes track-scroll{0%,20%{transform:translateX(0)}90%,100%{transform:translateX(-45%)}}
+#pod5 .pod-buttons{display:flex}
+#pod5 #vol5{width:124px;accent-color:#0066cc}
+#pod5 #toggleTrack{position:absolute;pointer-events:auto;left:47.8%;top:49.6%;height:14.5%;width:10.8%;min-width:0;border:0;border-radius:50%;padding:0;color:#f9f9fb;background:transparent;box-shadow:none;text-shadow:0 1px 1px #353535;font:700 28px system-ui;display:grid;place-items:center;transform:rotate(-17deg);cursor:pointer}
+#pod5 #toggleTrack:hover{background:#ffffff17}
+body.mobile-player #pod5 #toggleTrack{display:none}
+#s5 .g-page-zone{position:absolute;top:9%;height:74.2%;width:34.95%;padding:0;background:none;cursor:pointer;pointer-events:auto!important;z-index:3;border:0}
+#s5 .g-page-zone.left{left:12.3%}#s5 .g-page-zone.right{left:47.25%}
+#s5 .g-page-zone:disabled{cursor:default}
+#s5 .g-page img{pointer-events:none}
+#s5 .g-page{cursor:pointer!important}
+#s5 .g-spread-count{background:#fff!important;color:#30363d!important;border:1px solid #c8cdd5;min-width:50px}
+#s5 .g-pages{z-index:5}
+@media(prefers-reduced-motion:reduce){#s1.mac-landed .mac-latch-patch,#s2:not([data-busy]) #pouch,#s4 .garland .bulb .shine,#pod5 #trackName,#s4 .rain-window .drops{animation:none!important}#s4 .garland .bulb .shine{opacity:.65}#deckNav{transition:none}}
+
+#deckNav{opacity:1;background:rgba(249,250,253,.40);box-shadow:none;backdrop-filter:none;border-color:#f2f1ec44;color:#2a2622}#deckNav:hover,#deckNav:focus-within{background:rgba(249,250,253,.95)}#deckCount{color:#2a2622} body:has(main[data-scene='5']) #deckNav{left:calc((100vw - min(100vw,100dvh * 16 / 9)) / 2 + 1.4vw);right:auto}body:has(main[data-scene='6']) #deckNav{left:calc((100vw - min(100vw,100dvh * 16 / 9)) / 2 + min(100vw,100dvh * 16 / 9) * .32);right:auto}@media(max-width:680px) and (orientation:portrait){body:has(main[data-scene='5']) #deckNav,body:has(main[data-scene='6']) #deckNav{left:auto;right:12px}}
+/* 25 Dec second review: chrome recedes; physical props retain the approved art. */
+#deckNav,body:has(main[data-scene='5']) #deckNav,body:has(main[data-scene='6']) #deckNav{right:auto;left:max(12px,calc((100vw - min(100vw,100dvh * 16 / 9)) / 2 + 1.7vw));bottom:max(12px,calc((100dvh - min(100dvh,100vw * 9 / 16)) / 2 + 5.1vh));background:rgba(249,250,253,.32);border-color:#f2f1ec35;opacity:1}
+#deckNav:hover,#deckNav:focus-within{background:rgba(249,250,253,.95)}
+@media(max-width:680px) and (orientation:portrait){#deckNav,body:has(main[data-scene='5']) #deckNav,body:has(main[data-scene='6']) #deckNav{left:12px;right:auto;bottom:max(60px,env(safe-area-inset-bottom))}body:has(main:is([data-scene='5'],[data-scene='6'],[data-scene='7'])) #deckNav{bottom:calc(env(safe-area-inset-bottom,0px) + 119px)}}
+#s1.mac-landed .mac-latch-patch,#s1.mac-landed .mac-sense{animation-duration:1.15s!important}
+#s1.mac-landed .mac-sense{animation-name:latch-sense-synced!important}
+@keyframes latch-sense-synced{0%,56%,100%{opacity:0}12%,38%{opacity:1}}
+/* Folder and picture windows remain centered, but leave the surrounding scene visible. */
+dialog.g-view:not(.is-book){height:min(430px,50dvh);width:min(940px,94vw);max-height:70dvh}
+.g-view .g-thumbnails{grid-auto-rows:135px;padding:12px;gap:9px;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+.g-view header,.g-view footer{padding:9px 15px}
+.g-view figure{overflow:hidden}
+@media(max-width:680px){dialog.g-view:not(.is-book){height:min(440px,60dvh);width:96vw}.g-view .g-thumbnails{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:112px}}
+/* Nonmodal, anchored bubble with original picture. */
+#caseWork.case-work-popover{position:fixed;z-index:1000;box-sizing:border-box;width:min(220px,calc(100vw - 16px));max-height:50dvh;max-width:none;margin:0;padding:10px;border-radius:15px;background:#fff;border:1px solid #d7dbe0;color:#1d1d1f;box-shadow:0 8px 24px #15202f29;pointer-events:none;overflow:visible;font-family:var(--mac-font)}
+#caseWork[hidden]{display:none!important}
+#caseWork::after{content:"";position:absolute;left:var(--tip-x,50%);top:100%;width:12px;height:12px;background:white;border-right:1px solid #d7dbe0;border-bottom:1px solid #d7dbe0;transform:translate(-50%,-50%) rotate(45deg);z-index:-1}
+#caseWork.below::after{top:0;transform:translate(-50%,-50%) rotate(225deg)}
+#caseWork h2{font:650 15px/1.2 var(--mac-font);margin:0 0 7px}
+#caseWork .work-image{width:100%;max-height:min(145px,30dvh);height:auto;object-fit:contain;position:static;border-radius:8px;background:#f5f6f8}
+#caseWork .work-image[hidden],#caseWork p[hidden]{display:none!important}
+#caseWork p{font:13px/1.3 var(--mac-font);margin:0}
+body.case-popover-open #dec25-case-label{display:none!important}
+.case-mobile{display:none}
+@media(max-width:680px) and (orientation:portrait){body:has(main[data-scene='4']) .case-mobile{display:flex}}
+/* The display is registered to the original inset screen's four edges, using its native 1536x1024 coordinate geometry. */
+#pod5 .pod-screen{left:30.2%;top:23.8%;width:23.5%;height:21%;transform-origin:0 0;transform:matrix(.94,-.305,.43,.89,0,0);border-radius:12px!important;padding:10px!important;gap:8px;justify-content:center;background:#f4f6f8;box-shadow:inset 0 0 7px #363d4a24}
+#pod5 .pod-title{position:relative;width:100%;height:21px;overflow:hidden;mask-image:linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%)}
+#pod5 #trackName{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden;animation:none!important}
+#pod5 .pod-runner{display:flex;align-items:center;width:max-content;white-space:nowrap;animation:course-marquee 7.5s linear infinite}
+#pod5 .pod-copy{flex:none;display:block;padding-right:24px;font:650 15px/1.25 var(--mac-font)}
+@keyframes course-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+#pod5 #vol5{width:110px;height:20px;margin:0 auto}
+#pack6.trip-ready{animation:whole-pocket-wiggle 1.35s ease-in-out infinite;transform-origin:63% 74%}
+#pack6.trip-ready .mac-sense{left:46%;top:10%;width:42%;height:38%;animation:pack-sense 1.35s ease-in-out infinite!important}
+#pack6.trip-ready .bag-tab-swing{animation-duration:1.35s!important}
+@keyframes whole-pocket-wiggle{0%,55%,100%{transform:none}10%{transform:rotate(-.75deg) translateX(-2px)}22%{transform:rotate(.75deg) translateX(2px)}35%{transform:rotate(-.45deg)}47%{transform:rotate(.2deg)}}
+@keyframes pack-sense{0%,60%,100%{opacity:0;scale:.94}15%,45%{opacity:1;scale:1.07}}
+@media(prefers-reduced-motion:reduce){#pod5 .pod-runner,#pack6.trip-ready,#pack6.trip-ready .mac-sense{animation:none!important}#pack6.trip-ready .mac-sense{opacity:.8;scale:1}}
+
+:root{--course-arrow:url("course-arrow.png") 0 0,default}
+
+:root{--course-hand:url("course-hand.png") 18 0,pointer}
+
+@media (pointer:fine) {
+ body,main,main *,#s3 .g-screen,#s3 .g-screen *, .g-view.is-desk,.g-view.is-desk *,dialog,dialog *,#caseWork{cursor:var(--course-arrow)}
+ button:not(:disabled), [role="button"], .sc24-items path, .g-view figure>img, #pocket6, #player, #s4 .garland .bulb, input[type="range"]{cursor:var(--course-hand)!important}
+ button:disabled{cursor:var(--course-arrow)!important}
+ input:not([type="range"]),textarea,[contenteditable="true"]{cursor:text!important}
+}
+
+:root{--course-arrow:url("course-arrow.png") 0 0,default}
+
+:root{--course-hand:url("course-hand.png") 18 0,pointer}
+
+@media(min-width:681px){#deckNav{bottom:max(12px,calc((100dvh - min(100dvh,100vw * 9 / 16)) / 2 + 4.5vh));padding:3px 5px}#deckNav button{min-height:34px;height:34px;width:38px}#deckCount{font-size:13px}}
+
+@media(max-width:680px) and (orientation:portrait){body:has(main[data-scene='4']) #deckNav{bottom:calc(env(safe-area-inset-bottom,0px) + 120px)}}
+
+/* Final tweaks: no brown hover, preserve physical material and Light Mac. */
+#s3 .g-prop:hover .g-opennote,#s3 .g-lid:hover{background:#f4f9ff;color:#184c78;border-color:#b3c9df;box-shadow:0 2px 5px #263b5520}
+#s3:has(#gOpenDesk:hover) .g-closed-art,#s3 .g-desk:has(.g-lid:hover) .g-device{filter:brightness(1.07)}
+#s3 #gOpenDesk,#s3 .g-lid{cursor:var(--course-hand)!important}
+#s3 .u23-game-icon{width:196px;min-height:119px;top:9px;right:10px;padding:8px 12px;gap:5px}
+#s3 .u23-game-icon>svg{width:106px;height:74px}
+#s3 .u23-game-icon>span{font-size:16px}
+#s3 .game-tip{right:224px;top:34px;gap:8px;color:#bd3375;font:700 21px/1.2 var(--mac-font)}
+#s3 .game-tip svg{width:50px;height:24px}
+#u23-game{width:min(560px,94vw);max-height:calc(100dvh - 24px);padding:24px;gap:14px}
+#u23-game .u23-grid{width:min(100%,52dvh,420px);gap:9px}
+#u23-game .u23-cell{font-size:clamp(34px,8dvh,64px)!important}
+@media(max-width:680px){#u23-game{width:min(96vw,460px);padding:14px;gap:9px}#u23-game .u23-grid{width:min(100%,42dvh,330px)}#u23-game .u23-cell{font-size:clamp(24px,7dvh,48px)!important}}
+dialog.g-view.is-desk:not(.g-grid-mode){height:min(92dvh,960px);width:min(96vw,1440px);max-height:94dvh;max-width:98vw}
+dialog.g-view.is-desk:not(.g-grid-mode) figure>img{object-fit:contain}
+#caseWork.case-work-popover{width:max-content;min-width:min(132px,calc(100vw - 16px));max-width:min(440px,calc(100vw - 16px));max-height:calc(100dvh - 16px);padding:13px;border-radius:18px}
+#caseWork .work-image{display:block;width:auto;height:auto;max-width:min(414px,calc(100vw - 42px));max-height:min(290px,calc(100dvh - 78px));object-fit:contain;background:transparent;border-radius:9px}
+#caseWork h2{font-size:18px;margin-bottom:9px}
+#caseWork .work-image[hidden]{display:none!important}
+#pod5 #toggleTrack{left:53.32%;top:56.35%;width:10.6%;height:14.4%;transform:translate(-50%,-50%) rotate(-17deg)}
+#pack6.trip-ready #pocket6{inset:0;width:100%;height:100%;border-radius:20%;cursor:var(--course-hand)!important}
+.bird-sound-hit{position:absolute;z-index:5;border:0;background:none;padding:0;box-shadow:none;border-radius:35%;cursor:var(--course-hand)!important;touch-action:manipulation}
+.bird-sound-hit[hidden]{display:none!important}
+.bird-sound-hit:focus-visible{outline:3px dashed #0066cc;outline-offset:2px}
+#s3 .bird-sound-hit{z-index:3}
+#s6 .bird-sound-hit{z-index:2}
+#s7 .bird-sound-hit{z-index:2}
+@media(max-width:680px){#caseWork.case-work-popover{max-width:min(350px,calc(100vw - 16px))}#caseWork .work-image{max-width:min(324px,calc(100vw - 42px));max-height:min(250px,45dvh)}}
+
+
+/* 25 Dec, final precise adjustments: aligned, quiet navigation and unlocked recap shortcuts. */
+body:has(main[data-scene]) #deckNav{left:var(--deck-left,70px);right:auto;bottom:var(--deck-bottom,40px);height:42px;box-sizing:border-box;padding:3px 6px;opacity:.6;gap:3px;background:rgba(249,250,253,.32)}
+body:has(main[data-scene]) #deckNav:hover,body:has(main[data-scene]) #deckNav:focus-within{opacity:1;background:rgba(249,250,253,.95)}
+#deckNav #deckBack,#deckNav #deckNext,#deckNav .deck-jumps>button{height:34px;min-height:34px;flex:none;width:34px}
+#deckNav .deck-jumps{display:flex;gap:3px;align-items:center;margin-left:3px}
+#deckNav .deck-jumps[hidden]{display:none!important}
+#deckNav .deck-jumps>button{font:650 13px/1 var(--mac-font);border-radius:8px;border:1px solid #a7b8ca88;background:#fff8;color:#25334b}
+#deckNav .deck-jumps>button[aria-current=page]{background:#276bb4;color:#fff;border-color:#276bb4}
+#deckNav .deck-jumps>button[aria-current=page]:hover{background:#276bb4;color:white}
+@media(max-width:680px) and (orientation:portrait){body:has(main[data-scene]) #deckNav,body:has(main:is([data-scene='4'],[data-scene='5'],[data-scene='6'],[data-scene='7'])) #deckNav{left:var(--deck-left,12px);right:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 119px);height:42px;max-width:calc(100vw - 15px);padding:3px 3px;gap:2px}#deckNav #deckBack,#deckNav #deckNext{width:28px}#deckNav .deck-jumps{gap:2px;margin-left:1px}#deckNav .deck-jumps>button{width:clamp(22px,6.7vw,30px);font-size:12px}}
+#s2 #bag2{pointer-events:none;cursor:var(--course-arrow)!important}
+#s2 .sc24-hit{left:650px;top:495px;width:510px;height:155px;clip-path:path(evenodd,"M 9 64 Q 13 45 42 47 L 118 63 Q 121 15 163 12 L 508 12 L 510 151 L 163 151 Q 118 151 114 84 L 62 99 Q 11 119 9 80 Z M 27 67 Q 17 78 32 87 Q 47 96 79 79 L 106 69 L 59 63 Q 36 60 27 67 Z")}
+#s2 .sc24-hit:focus-visible{background:#d1e9ff1f!important;outline:none}
+#s2[data-busy] .sc24-hit{pointer-events:none}
+#s2 .object-hover,#review-object-tip{display:none!important}
+dialog.g-view.is-desk.g-grid-mode{height:min(490px,60dvh);max-height:80dvh}
+@media(max-width:680px){dialog.g-view.is-desk.g-grid-mode{height:min(490px,65dvh)}}
+#s4[data-sc24-phase="peck"] .dec25-folder-art{animation:course-latch-wiggle 1.15s ease-in-out infinite;transform-origin:82% 63%}
+#s4[data-sc24-phase="peck"] .sc24-peck{animation:latch-sense-synced 1.15s ease-in-out infinite!important;left:897px!important;top:601px!important;width:191px!important;height:145px!important;filter:drop-shadow(0 0 1px #fff5d3) drop-shadow(0 0 3px #ffc87290)}
+#s4 .sc24-peck g{stroke:#863e2c;stroke-width:2.1}
+#s4 .dec25-bird-label-hit{cursor:var(--course-hand)!important}
+#pod5 #toggleTrack{font-size:0!important}
+#pod5 #toggleTrack::after{content:'▶';font:700 28px/1 system-ui;display:block;transform:translate(5px,-10px)}
+#pod5 #toggleTrack[aria-label='Пауза']::after{content:'Ⅱ'}
+#s5 .album-pass-btn{left:65px;top:596px;width:144px;height:126px}
+#s5 .album-pass-btn svg{inset:-38% -24% auto;width:148%;height:130%;filter:drop-shadow(0 0 1px #fff5d3) drop-shadow(0 0 3px #ffc87290);animation:latch-sense-synced 1.15s ease-in-out infinite}
+#s5[data-album-end=true] .album-pass-art{animation:course-latch-wiggle 1.15s ease-in-out infinite}
+#s6 #pocket6[hidden]{display:none!important}
+#s6:not(:has(#pack6.trip-ready)) #pack6,#s6:not(:has(#pack6.trip-ready)) #pack6 *{cursor:var(--course-arrow)!important}
+@media(pointer:fine){#s7 .rx-item,#s7 .rx-item *, .course-mobile-controls .rx-item,.course-mobile-controls .rx-item *{cursor:var(--course-hand)!important}}
+@media(prefers-reduced-motion:reduce){#s4[data-sc24-phase="peck"] .sc24-peck,#s4[data-sc24-phase="peck"] .dec25-folder-art,#s5 .album-pass-btn svg,#s5[data-album-end=true] .album-pass-art{animation:none!important}#s4[data-sc24-phase="peck"] .sc24-peck,#s5 .album-pass-btn svg{opacity:.85}}
+
+
+/* Common control baseline: all controls share the same inner vertical center. */
+#deckNav #deckBack,#deckNav #deckNext,#deckNav .deck-jumps>button,#deckNav #deckCount{box-sizing:border-box;display:grid;place-items:center;line-height:1;padding:0;height:34px;min-height:34px}
+#deckNav #deckCount{padding:0 2px;min-width:33px}
+#deckNav .deck-jumps{height:34px;align-items:center}
+#deckNav .deck-jumps>button[aria-current=page],#deckNav .deck-jumps>button[aria-current=page]:hover{background:#9b6c4d;color:#fff;border-color:#9b6c4d}
+#s5 h1,#s6 h1{white-space:nowrap;max-width:none}
+
+/* Shift the complete physical groups, not the background and not their internal positions.
+   The independent translate property combines with all existing per-frame transforms. */
+#s2{--physical-lift:-42px}
+#s2>.comp-lift,#s2 .arrival-walker,#s2 .mac-pull-rig,#s2 #bird2-idle,#s2 .sc24-hit,#s2 .mac-sense{translate:0 var(--physical-lift)}
+#s4{--physical-lift:-42px}
+#s4>.comp-lift,#s4 .sc24-items,#s4 .sc24-rig,#s4 .sc24-hit,#s4 .sc24-peck,#s4 .dec25-bird-label-hit,#s4 .sc24-b{translate:0 var(--physical-lift)}
+#s5>.comp-lift,#s5 #gSpread,#s5 #bird5-follow{translate:0 -42px}
+#s6 #bird6{left:106px!important;top:189px!important;height:583.9px!important;width:475px!important}
+#s6 #pack6{left:735px}
+
+/* Compact shared soundtrack control, registered to the nav's vertical center. */
+#courseMiniMusic{position:fixed;z-index:9;display:grid;place-items:center;box-sizing:border-box;height:42px;width:42px;border-radius:12px;padding:0;border:1px solid #f2f1ec35;background:rgba(249,250,253,.32);color:#2a2622;opacity:.6;box-shadow:none;backdrop-filter:none;transition:opacity 180ms ease}
+#courseMiniMusic[hidden]{display:none!important}
+#courseMiniMusic:hover,#courseMiniMusic:focus-visible{opacity:1;background:rgba(249,250,253,.95)}
+#courseMiniMusic:focus-visible{outline:3px solid #0066cc;outline-offset:2px}
+#courseMiniMusic svg{width:23px;height:23px}
+@media(pointer:fine){#courseMiniMusic,#courseMiniMusic *{cursor:var(--course-hand)!important}}
+@media(max-width:350px) and (orientation:portrait){#courseMiniMusic{width:34px}#deckNav .deck-jumps>button{width:20px}#deckNav #deckBack,#deckNav #deckNext{width:24px}#deckNav #deckCount{min-width:29px}}
+@media(prefers-reduced-motion:reduce){#courseMiniMusic{transition:none}}
+
+@media(max-width:350px) and (orientation:portrait){body:has(main[data-scene]) #deckNav,body:has(main:is([data-scene='4'],[data-scene='5'],[data-scene='6'],[data-scene='7'])) #deckNav{bottom:calc(env(safe-area-inset-bottom,0px) + 167px)}}
+
+/* Precise arrangement based on the supplied lower-edge reference marks. */
+#s2 h1{max-width:760px}
+#s3{--physical-lift:-53px}
+#s3>.comp-lift,#s3 .g-closed-art,#s3 #gOpenDesk,#s3 #gDesk,#s3 .u23-pencil-art,#s3 .u23-pencil-hit,#s3 #bird3-follow{translate:0 var(--physical-lift)}
+#s5>.comp-lift,#s5 #gSpread,#s5 #bird5-follow{translate:0 -70px}
+#s7 .final-copy{max-width:none;white-space:nowrap}
+#deckNav .deck-arrow{display:block;min-width:0;padding:0;line-height:1;transform:translateY(-5px);pointer-events:none}
+
+/* On the open laptop's actual display, keep the requested large finger cursor across
+   the entire surface, including wallpaper and empty areas; outside the screen unchanged. */
+@media(pointer:fine){#s3[data-lid="open"] .g-screen,#s3[data-lid="open"] .g-screen *{cursor:var(--course-hand)!important}}

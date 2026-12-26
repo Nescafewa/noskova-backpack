@@ -1,0 +1,161 @@
+/* All responsive changes are scoped to the body class and portrait query. */
+@media(max-width:680px) and (orientation:portrait){
+ body.course-portrait{background:#ca9566}
+ body.course-portrait main{height:var(--portrait-height,3463px)!important; background:#dca675 url("../Комплект для расстановки/Стол и стена.png") center top/auto 120% no-repeat!important;transform:translate(-50%,-50%) scale(var(--scale,1));overflow:hidden;}
+ body.course-portrait #s1{background:transparent!important}
+ body.course-portrait main section{overflow:hidden}
+ body.course-portrait .mobile-plane{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;pointer-events:none;overflow:visible}
+ body.course-portrait .mobile-plane button{pointer-events:auto;touch-action:manipulation}
+ body.course-portrait .mobile-plane button[disabled]{pointer-events:none}
+ body.course-portrait #s2[data-busy] .sc24-hit{pointer-events:none!important}
+ body.course-portrait .mobile-cover-title:focus{outline:none}
+ body.course-portrait main h1{position:absolute!important;left:94px!important;right:84px!important;top:calc(var(--portrait-height)*.052)!important;width:auto!important;max-width:none!important;white-space:normal!important;color:#322318;font:700 133px/1.07 Georgia,serif!important;letter-spacing:-2.5px!important;z-index:7}
+ body.course-portrait #s1 h1{font-size:150px!important;line-height:1.06!important}
+ body.course-portrait #s2 h1{font-size:124px!important}
+ body.course-portrait #s4 h1{font-size:122px!important}
+ body.course-portrait #s5 h1{font-size:126px!important}
+ body.course-portrait #s6 h1{font-size:143px!important}
+ body.course-portrait #s7 h1{font-size:130px!important}
+ body.course-portrait .final-copy .final-beat{font-size:88px!important;line-height:1.15!important;display:block!important;margin-top:22px}
+ body.course-portrait #s1 .mobile-cover-art{position:absolute;inset:0;z-index:0;pointer-events:none;background:url("../layers/ds-1/01/Стол и рюкзак.png") center/100% 100% no-repeat;
+  clip-path:polygon(57% 25%,63% 24%,63% 20%,65% 18%,67% 18%,70% 19%,73% 19%,76% 23%,77% 26%,83% 26%,87% 34%,92% 45%,94% 54%,95% 62%,94% 68%,91% 74%,87% 78%,87% 85%,85% 90%,82% 95%,77% 96%,59% 96%,55% 94%,52% 88%,51% 80%,48% 77%,45% 71%,44% 65%,44% 59%,45% 51%,48% 43%,52% 35%);filter:drop-shadow(0 12px 10px #3b211545)}
+ body.course-portrait #s1 #coverCanvas{width:1600px;height:900px}
+ body.course-portrait #s1 .mac-latch-patch{width:1600px;height:900px}
+ body.course-portrait #s1 #coverFlap{pointer-events:auto!important}
+ body.course-portrait #s1:not(:has(.mobile-cover #coverCanvas)) #coverCanvas{visibility:hidden}
+ body.course-portrait section:not(#s2)>.g-frame,body.course-portrait section:not(#s2)>.g-frame *{display:none!important}
+ body.course-portrait #s2>.g-frame{width:350px!important;top:calc(var(--portrait-height)*.304)!important;z-index:4}
+ body.course-portrait #s2>.g-frame:nth-of-type(1){left:111px!important;rotate:-7deg!important}
+ body.course-portrait #s2>.g-frame:nth-of-type(2){left:625px!important;rotate:4deg!important;top:calc(var(--portrait-height)*.287)!important}
+ body.course-portrait #s2>.g-frame:nth-of-type(3){left:1134px!important;rotate:-5deg!important}
+ body.course-portrait #s2 .u23-wall-caption{font-size:35px!important}
+ body.course-portrait #s2 .mobile-openbag>.comp-lift{translate:0 var(--physical-lift)}
+ body.course-portrait #s3 .mobile-laptop-case>.comp-lift{translate:0 var(--physical-lift)}
+ body.course-portrait #s3>img:not(.g-closed-art):not(.u23-pencil-art):not(.comp-lift){display:none!important}
+ body.course-portrait #s3 .g-screen{padding:20px 24px!important;pointer-events:auto}
+ body.course-portrait #s3 .g-screen .g-folder{min-height:126px!important;font-size:25px!important;gap:4px}
+ body.course-portrait #s3 .g-screen .g-folder svg{width:82px!important;height:62px!important}
+ body.course-portrait #s3 .g-screen .g-type{font-size:39px!important}
+ body.course-portrait #s3 .g-screen header,body.course-portrait #s3 .g-screen footer{font-size:20px!important}
+ body.course-portrait #s3 .g-screen .u23-game-icon{width:145px!important;min-height:114px!important;padding:4px!important}
+ body.course-portrait #s3 .g-screen .u23-game-icon svg{width:87px!important;height:55px!important}
+ body.course-portrait #s3 .g-screen .u23-game-icon span{font-size:19px!important}
+ body.course-portrait #s3 .g-screen .game-tip{right:169px!important;top:19px!important;font-size:24px!important}
+ body.course-portrait #s3 .g-lid{height:124px!important;min-width:222px!important;font-size:28px!important;top:90%!important}
+ body.course-portrait #s4 .mobile-pencil>.comp-lift{translate:0 var(--physical-lift)}
+ body.course-portrait #s4 .sc24-items{pointer-events:none}
+ body.course-portrait #s4 .sc24-items path{pointer-events:all;stroke:transparent;stroke-width:9px;touch-action:manipulation}
+ body.course-portrait #s4 .sc24-items path:hover,body.course-portrait #s4 .sc24-items path:focus-visible{stroke:#fff8d459;stroke-width:1.5px}
+ body.course-portrait #s4 .sc24-peck{pointer-events:none}
+ body.course-portrait #s4 .garland .bulb{pointer-events:auto}
+ body.course-portrait #s5 .mobile-album>.comp-lift{translate:0 -70px}
+ body.course-portrait #s5 .album-intro{font-size:34px!important;line-height:1.13;gap:10px;padding:12px 10px!important}
+ body.course-portrait #s5 .album-intro h2{font-size:52px!important}
+ body.course-portrait #s5 .album-intro span{font-size:24px!important}
+ body.course-portrait #s5 .album-intro small{font-size:27px!important;padding-top:9px}
+ body.course-portrait #s5 .g-spread .g-pages{gap:15px!important;top:90%!important}
+ body.course-portrait #s5 .g-pages button{height:145px!important;min-width:145px!important;font-size:64px!important}
+ body.course-portrait #s5 .g-spread-count{font-size:36px!important;min-width:144px!important;height:100px!important}
+ body.course-portrait #s5 #pod5 .pod-screen{display:flex!important;pointer-events:none}
+ body.course-portrait #s5 #pod5 .pod-buttons{visibility:hidden}
+ body.course-portrait #s5 #pod5 .pod-runner .pod-copy{font-size:22px!important}
+ body.course-portrait #s6 .trip-widget{position:absolute!important;left:80px!important;right:auto!important;top:calc(var(--portrait-height)*.31)!important;width:1440px!important;height:740px!important;gap:40px;z-index:3;justify-content:space-between;align-items:center}
+ body.course-portrait #s6 .trip-copy{width:620px!important;flex:none;transform:rotate(-2deg)!important;padding:35px 36px!important;border-radius:36px!important}
+ body.course-portrait #s6 .trip-kicker{font-size:38px!important;margin-bottom:22px}
+ body.course-portrait #s6 .trip-copy h2{font-size:75px!important;line-height:1.02!important;margin:0 0 28px}
+ body.course-portrait #s6 .trip-spin{font-size:53px!important;min-height:180px!important;min-width:100%;padding:22px!important;pointer-events:auto!important}
+ body.course-portrait #s6 .trip-result{font-size:43px!important;line-height:1.25!important;min-height:70px!important;margin-top:22px}
+ body.course-portrait #s6 .trip-wheel{width:750px!important;flex:none}
+ body.course-portrait #s6 .trip-wheel .pin{width:55px!important;height:95px!important;left:calc(50% - 27.5px)!important;top:-10px!important}
+ body.course-portrait #s6 #pack6:not(.trip-ready) #pocket6{display:none!important;pointer-events:none!important}
+ body.course-portrait #s7 .rx-board{left:84px!important;right:auto!important;top:calc(var(--portrait-height)*.33)!important;width:1430px!important;padding:0!important;box-shadow:none!important;border:0!important;background:none!important;pointer-events:auto!important;z-index:5}
+ body.course-portrait #s7 .rx-row{display:flex!important;gap:42px!important;pointer-events:auto!important}
+ body.course-portrait #s7 .rx-item{width:calc((1430px - 84px)/3)!important;height:356px!important;min-height:0!important;background:#fff9!important;border:3px solid #fff9!important;border-radius:68px!important;box-shadow:0 10px 26px #36271c24!important}
+ body.course-portrait #s7 .rx-glyph{font-size:262px!important}
+ body.course-portrait #s7 .end-bird{display:none!important} /* the moving canvas enters only after a reaction */
+ body.course-portrait #s7 .mobile-finale{overflow:hidden;touch-action:none}
+ body.course-portrait .g-mobile,body.course-portrait .case-mobile,body.course-portrait .course-mobile-controls{display:none!important}
+ body.course-portrait:has(main[data-scene]) #deckNav{left:max(12px,env(safe-area-inset-left,0px))!important;right:auto!important;bottom:calc(max(12px,env(safe-area-inset-bottom,0px)))!important;top:auto!important;height:auto!important;min-height:48px;padding:2px 5px!important;display:grid;grid-template-columns:44px 36px 44px;gap:2px;border-radius:22px;opacity:1;background:#fff9!important}
+ body.course-portrait #deckNav #deckBack,body.course-portrait #deckNav #deckNext{height:44px!important;min-height:44px!important;width:44px!important}
+ body.course-portrait #deckCount{font-size:13px!important}
+ body.course-portrait #deckNav .deck-jumps:not([hidden]){grid-column:1/-1;display:flex!important;gap:2px;margin:0;padding:0;align-items:center}
+ body.course-portrait #deckNav:has(.deck-jumps:not([hidden])){grid-template-columns:44px 36px 44px 1fr!important;width:max-content}
+ body.course-portrait #deckNav .deck-jumps>button{height:40px!important;min-height:40px!important;width:min(44px,calc((100vw - 40px)/7))!important;flex:none;font-size:13px!important}
+ body.course-portrait #courseMiniMusic{top:auto!important;right:max(12px,env(safe-area-inset-right,0px))!important;bottom:max(12px,env(safe-area-inset-bottom,0px))!important;width:48px!important;height:48px!important;background:#fff9!important}
+ body.course-portrait:has(#deckNav .deck-jumps:not([hidden])) #courseMiniMusic{bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 43px)!important}
+ body.course-portrait #mobilePod:not([hidden]){display:flex!important;left:auto!important;right:max(10px,env(safe-area-inset-right,0px))!important;top:auto!important;bottom:max(12px,env(safe-area-inset-bottom,0px))!important;transform:none!important;width:auto!important;max-width:calc(100vw - 156px);height:48px;padding:2px 7px!important;gap:5px!important;background:#fff9!important;border:1px solid #d4bca0!important;border-radius:20px;color:#322318!important}
+ body.course-portrait #mobilePod span,body.course-portrait #mobPick{display:none!important}
+ body.course-portrait #mobilePod #mobPlay{min-width:44px!important;min-height:44px!important;border-radius:15px}
+ body.course-portrait #mobilePod #mobVolume{width:clamp(58px,24vw,108px)!important;accent-color:#276bb4}
+ body.course-portrait:has(#deckNav .deck-jumps:not([hidden])) #mobilePod:not([hidden]){bottom:calc(max(12px,env(safe-area-inset-bottom,0px)) + 43px)!important}
+ body.course-portrait .bird-sound-hit{touch-action:manipulation}
+ body.course-portrait #caseWork.case-work-popover{max-width:min(245px,calc(100vw - 20px))!important}
+ body.course-portrait #caseWork .work-image{max-width:min(220px,calc(100vw - 44px))!important;max-height:160px!important}
+ body.course-portrait dialog.g-view,body.course-portrait dialog.u23-sheet{max-height:calc(100dvh - max(20px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)))!important}
+}
+@media not all and (max-width:680px) and (orientation:portrait){.mobile-cover-title{display:none!important}}
+.mobile-cover-title[hidden]{display:none!important}
+
+@media(max-width:680px) and (orientation:portrait){
+ body.course-portrait #s7 .final-beat{animation:none!important;opacity:1!important;visibility:visible!important;transform:none!important}
+ body.course-portrait #mobilePod:not([hidden]){flex-direction:row!important;align-items:center!important;justify-content:center!important}
+ body.course-portrait #mobilePod #mobPlay{flex:none;height:44px!important;min-width:44px!important;padding:0!important}
+ body.course-portrait #mobilePod #mobVolume{flex:none;max-width:100px!important;min-height:38px!important;margin:0!important}
+ body.course-portrait #s5 .mobile-passport .album-pass-art{z-index:2}
+ body.course-portrait #s5 .mobile-passport .bag5-open{z-index:0}
+ body.course-portrait #s5 .mobile-passport img:not(.bag5-open):not(.album-pass-art){z-index:3}
+ body.course-portrait #s5 .mobile-passport .album-pass-btn{z-index:4}
+}
+
+@media(max-width:680px) and (orientation:portrait){
+ body.course-portrait main section:not(#s1) h1{font-family:var(--mac-font)!important;letter-spacing:-.032em!important}
+ body.course-portrait #s5 .mobile-passport img:not(.album-pass-art):not([style*="clip-path"]){z-index:0!important}
+ body.course-portrait #s5 .mobile-passport img[style*="clip-path"]{z-index:3!important}
+}
+
+@media(max-width:680px) and (orientation:portrait){
+ body.course-portrait #s2>.g-frame{width:374px!important;top:calc(var(--portrait-height)*.280)!important}
+ body.course-portrait #s2>.g-frame:nth-of-type(2){top:calc(var(--portrait-height)*.263)!important}
+ body.course-portrait #s6 .trip-widget{top:calc(var(--portrait-height)*.265)!important}
+ body.course-portrait #s7 .rx-board{top:calc(var(--portrait-height)*.291)!important}
+}
+
+/* Approved mobile edit, 26 December. All rules require the live portrait mode.
+ * No rules, swaps or transforms apply to desktop. */
+@media(max-width:680px) and (orientation:portrait){
+ body.course-portrait .m26-unit{position:absolute;inset:0 auto auto 0;width:1600px;height:900px;transform-origin:0 0;pointer-events:none;overflow:visible}
+ body.course-portrait .m26-unit.m26-photo{height:var(--portrait-height)}
+ body.course-portrait .m26-old-text{display:none!important}
+ body.course-portrait .m26-text{margin:0;display:block!important;white-space:pre-wrap;pointer-events:none;z-index:8;overflow:visible}
+ body.course-portrait #s1 .mobile-cover-art,body.course-portrait #s1 .mac-latch-patch{display:none!important}
+ body.course-portrait .m26-bag{position:absolute;z-index:1;pointer-events:none;background-image:url("../Комплект для расстановки/Графика/02-bags-alpha.png");background-repeat:no-repeat;background-size:294.0141% 203.2397%;background-position:84.8457% 95.6067%}
+ body.course-portrait .m26-clasp{position:absolute;inset:0;background:inherit;clip-path:polygon(46.6% 25.4%,55.6% 25.4%,56.4% 29.7%,56.1% 38.6%,54.3% 41.7%,47.5% 41.7%,46.1% 38.6%);transform-origin:51% 26%;pointer-events:none}
+ body.course-portrait #s1.mac-landed .m26-clasp{animation:m26-clasp-nudge 1.15s ease-in-out infinite}
+ @keyframes m26-clasp-nudge{0%,52%,100%{transform:rotate(0deg)}14%{transform:rotate(-4deg)}27%{transform:rotate(3deg)}39%{transform:rotate(-1.5deg)}}
+ body.course-portrait #s1 .m26-bag #coverFlap{position:absolute!important;inset:22% auto auto 42%!important;width:18%!important;height:23%!important;z-index:6;clip-path:none!important;transform:none!important;pointer-events:auto}
+ body.course-portrait .m26-photo>.g-frame{width:374px!important;top:calc(var(--portrait-height)*.280)!important;z-index:1;pointer-events:auto!important}
+ body.course-portrait .m26-photo.p1>.g-frame{left:111px!important;rotate:-7deg!important}
+ body.course-portrait .m26-photo.p2>.g-frame{left:625px!important;rotate:4deg!important;top:calc(var(--portrait-height)*.263)!important}
+ body.course-portrait .m26-photo.p3>.g-frame{left:1134px!important;rotate:-5deg!important}
+ body.course-portrait .m26-photo .u23-wall-caption{font-size:35px!important}
+ body.course-portrait #s3 .mobile-laptop-bird{z-index:6!important}
+ body.course-portrait #s4 .sc24-b{transform:translate3d(var(--m26-bead-x,0px),var(--m26-bead-y,0px),0) rotate(var(--m26-bead-r,0deg))!important}
+ body.course-portrait #s6 .m26-trip{position:relative;transform-origin:left center;flex:none;pointer-events:none}
+ body.course-portrait #s6 .m26-trip.m26-trip-destination{width:620px}body.course-portrait #s6 .m26-trip.m26-trip-wheel{width:750px}
+ body.course-portrait #s6 .m26-trip .trip-spin{pointer-events:auto;display:flex!important;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:100%;margin-inline:auto;line-height:1.12;white-space:nowrap}
+ body.course-portrait #s6 .trip-wheel{position:relative}
+ body.course-portrait #s6 .m26-spin-target{position:absolute;inset:0 auto auto 0;width:100%;aspect-ratio:1;padding:0;margin:0;border:0;background:transparent!important;box-shadow:none;clip-path:circle(50%);border-radius:50%;color:inherit;touch-action:manipulation;pointer-events:auto;cursor:pointer;z-index:1}
+ body.course-portrait #s6 .m26-spin-target:disabled{cursor:wait}
+ body.course-portrait #s6 .m26-spin-target:focus-visible{outline:5px solid #20536d;outline-offset:-6px}
+ body.course-portrait #s7 .mobile-finale{overflow:visible}
+ body.course-portrait #s7 .rx-board{left:50%!important;top:calc(var(--portrait-height)*.326)!important;transform:translateX(-50%)!important;width:calc(100% - 72px)!important}
+ body.course-portrait #s7 .rx-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px!important;justify-content:center;align-items:center}
+ body.course-portrait #s7 .rx-item{width:100%!important;box-sizing:border-box}
+ body.course-portrait:has(main[data-scene]) #deckNav{--m26-left:max(12px,env(safe-area-inset-left,0px));left:var(--m26-left)!important}
+ body.course-portrait:has(main[data-scene]) #deckNav:has(.deck-jumps:not([hidden])){width:calc(100% - 2 * var(--m26-left))!important;max-width:none!important;box-sizing:border-box;grid-template-columns:44px 36px 44px 1fr!important;padding:2px 5px!important}
+ body.course-portrait #deckNav .deck-jumps:not([hidden]){width:100%!important;display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px!important}
+ body.course-portrait #deckNav .deck-jumps>button{width:100%!important;max-width:none!important}
+ body.course-portrait #mobilePod:not([hidden]){top:calc(18.2737dvh)!important;left:44.7077vw!important;right:auto!important;bottom:auto!important;max-width:52vw!important;box-sizing:border-box}
+ body.course-portrait:has(#deckNav .deck-jumps:not([hidden])) #mobilePod:not([hidden]){bottom:auto!important}
+}
+@media(max-width:680px) and (orientation:portrait) and (prefers-reduced-motion:reduce){body.course-portrait #s1.mac-landed .m26-clasp{animation:none}}

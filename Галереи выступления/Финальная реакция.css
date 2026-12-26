@@ -1,0 +1,43 @@
+/* Реакции — только крупные эмодзи; цифры остаются в доступных именах кнопок. */
+#s7 .end-bird,#s7 .thread-art{visibility:hidden!important;opacity:0!important}
+#s7 .sf-stage{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#s7 .sf-stage[hidden],#s7 .sf-prompt[hidden]{display:none}
+#s7 .sf-stage .sf-bird{position:absolute;left:0;top:0;opacity:0;pointer-events:none}
+#s7 .sf-thread{position:absolute;inset:0;width:100%;height:100%;opacity:0;overflow:hidden}
+#s7 .rx-board{right:76px;top:114px;min-width:0;width:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:none;z-index:2}
+#s7 .rx-board:before{display:none}
+#s7 .rx-head,#s7 .rx-help,#s7 .rx-count,.course-mobile-controls .rx-count{position:absolute;inline-size:1px;block-size:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;min-width:0;padding:0;margin:0}
+#s7 .rx-row{gap:10px;align-items:center}
+#s7 .rx-item,.course-mobile-controls .rx-item{padding:0;min-width:0;min-height:0;width:150px;height:150px;cursor:pointer;background:transparent;border:0;box-shadow:none;border-radius:50%;transition:transform .16s cubic-bezier(.2,.8,.3,1)}
+#s7 .rx-glyph{font-size:96px;line-height:1;filter:drop-shadow(0 3px 1px #46382d28)}
+#s7 .rx-item:focus-visible,.course-mobile-controls .rx-item:focus-visible{outline:4px solid #246582;outline-offset:-6px}
+@media(hover:hover){#s7 .rx-item:hover{transform:scale(1.07)}}
+#s7 .rx-item:active,.course-mobile-controls .rx-item:active{transform:scale(.92)}
+.sf-prompt{position:absolute;left:21%;top:90%;display:flex;gap:1px;align-items:flex-start;transform:rotate(-10deg);color:#463326;pointer-events:none}
+.sf-prompt span{padding:5px 16px 7px;background:#fff1cf;box-shadow:1px 3px 2px #422d2530;border-radius:44% 51% 39% 47%;font:italic bold 33px/.97 Georgia,serif}
+.sf-prompt svg{width:65px;height:36px;transform:rotate(-55deg);margin-top:-12px}
+.sf-bubble{position:fixed;z-index:1002;pointer-events:none;font-family:'Segoe UI Emoji',sans-serif;line-height:1;filter:drop-shadow(0 3px 3px #38241d28);will-change:transform,opacity}
+@media(max-width:680px) and (orientation:portrait){#s7 .rx-board{pointer-events:none}.course-mobile-controls .rx-item{width:76px;height:76px}.course-mobile-controls .rx-glyph{font-size:52px}.course-mobile-controls:has(.rx-item){gap:5px}.course-mobile-controls:has(.rx-item) .rx-item{filter:drop-shadow(0px 1px 2px #ffebc73a)}}
+@media(prefers-reduced-motion:reduce){#s7 .rx-item,.course-mobile-controls .rx-item{transition:none;transform:none}}
+
+@media(max-width:680px) and (orientation:portrait){}
+
+/* Current finale: one continuous, decoded bird silhouette throughout its walk. */
+#s7 .sf-walker,#s7 .sf-observer{position:absolute;pointer-events:none;will-change:transform;opacity:1}
+#s7 .sf-walker{left:0;top:0;width:372px;height:auto;transform-origin:8px 64px}
+#s7 .sf-observer{width:147px;height:auto;transform-origin:50% 96%;transform:perspective(600px) rotateY(var(--look,0deg)) skewX(calc(var(--look,0deg)*-.55)) rotate(var(--nod,0deg))}
+#s7 .sf-walker[hidden],#s7 .sf-observer[hidden]{display:none!important}
+#s7 .rx-board{top:132px;right:68px;border-radius:38px;background:rgba(255,253,248,.9);box-shadow:0 5px 19px #45332823;padding:8px 13px}
+#s7 .rx-item{width:240px;height:211px}
+#s7 .rx-glyph{font-size:190px;line-height:1}
+.sf-prompt{left:20%;top:99%}
+@media(max-width:680px) and (orientation:portrait){.course-mobile-controls:has(.rx-item){background:rgba(255,253,248,.94);border-radius:23px;padding:3px 5px}.course-mobile-controls .rx-item{width:min(29vw,114px);height:min(26vw,102px)}.course-mobile-controls .rx-glyph{font-size:clamp(68px,24vw,102px)}}
+
+/* Returning figure: one silhouette, grounded walking cycle; stationary body and independent original head atlas. */
+#s7 .sf-return-canvas,#s7 .sf-rest-canvas{position:absolute;inset:0 auto auto 0;pointer-events:none;will-change:transform,opacity}
+#s7 .sf-return-canvas{width:351px;height:auto}#s7 .sf-rest-canvas{width:425px;height:425px}
+#s7 .sf-return-canvas[hidden],#s7 .sf-rest-canvas[hidden]{display:none!important}
+
+#s7 .sf-sock{left:0;top:0;position:absolute;width:355px;height:auto;pointer-events:none;transform-origin:85% 30%;will-change:transform}#s7 .sf-sock[hidden]{display:none!important}#s7 .sf-prompt{display:none!important}
+
+#s7 .movable-sock{filter:drop-shadow(0 4px 6px #38241d29)}
