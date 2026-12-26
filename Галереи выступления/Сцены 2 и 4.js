@@ -13,7 +13,7 @@ const by=(s,q)=>s.querySelector(q),all=(s,q)=>Array.from(s.querySelectorAll(q)),
 function rig(section,config){
  const g=d.createElement('div');g.className='sc24-rig';g.setAttribute('aria-hidden','true');section.append(g);
  const poses=config.map(([name,w,ax,ay,flip])=>{let im=new Image();im.className='sc24-pose';im.alt='';im.draggable=false;im.width=w;window.courseAssets.defer(im,birdPath+name+'.png',Number(section.id.slice(1)));g.append(im);return {im,w,ax,ay,flip:flip===true}});
- return {g,draw(x,y,weights,angle=0){poses.forEach(({im,w,ax,ay,flip},i)=>{const val=weights[i]||0;im.style.opacity=String(val);if(val<=0)return;const sx=flip?-1:1;im.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+angle+'deg) scaleX('+sx+') translate('+(-ax*w)+'px,'+(-ay*w)+'px)';})}}
+ return {g,draw(x,y,weights,angle=0){poses.forEach(({im,w,ax,ay,flip},i)=>{const val=weights[i]||0;if(!window.courseMotion.mobile()||im.style.opacity!==String(val))im.style.opacity=String(val);if(val<=0)return;const sx=flip?-1:1;const transform='translate3d('+x+'px,'+y+'px,0) rotate('+angle+'deg) scaleX('+sx+') translate('+(-ax*w)+'px,'+(-ay*w)+'px)';if(!window.courseMotion.mobile()||im.style.transform!==transform)im.style.transform=transform;})}}
 }
 const bag=by(s2,'#bag2'),rim=all(s2,':scope>img').find(x=>x!==bag&&window.courseAssets.path(x)===window.courseAssets.path(bag)),
  pouch=by(s2,'#pouch'),bird2=by(s2,'#sparrow2');
@@ -22,7 +22,7 @@ const clip=svg('clipPath',{id:'sc24-bag-edge',clipPathUnits:'objectBoundingBox'}
 clip.append(svg('path',{d:'M .19 0 H 1 V 1 H 0 V .878 C .07 .91 .205 .925 .245 .898 C .281 .873 .296 .783 .308 .682 C .33 .505 .33 .34 .309 .245 C .291 .151 .255 .107 .211 .109 C .171 .111 .143 .142 .122 .182 L .11 .13 Z'}));defs.append(clip);s2.prepend(defs);if(rim){rim.style.clipPath='url(#sc24-bag-edge)';rim.style.pointerEvents='none'}
 const pullRig=rig(s2,[['Шкибик на пенале',400,.985,.185],['Шаг вправо 1',399,.983,.155],['Шаг вправо 2',399,.983,.155],...[[561,57,566],[561,57.5,566],[561,57.5,566],[562,57,567]].map(([x,y,w],i)=>['Тянет пенал '+(i+1),400,x/w,y/w])]);pullRig.g.hidden=true;
 const pug=parseFloat(pouch.style.left),ptop=parseFloat(pouch.style.top),pw=parseFloat(pouch.style.width),startX=parseFloat(bird2.style.left)+394,startY=parseFloat(bird2.style.top)+74,gripX=pug+4*pw/780+2,gripY=ptop+103*pw/780;
-let ar=0,br=0,busy=false;
+let ar=0,br=0,brWait=0,beadDone=false,busy=false;
 function reset2(){cancelAnimationFrame(ar);busy=false;delete s2.dataset.sc24Phase;delete s2.dataset.busy;pullRig.g.hidden=true;bird2.style.visibility='';pouch.style.transform=''}
 function pull(){
  if(s2.hidden)return;if(busy)return;
@@ -90,19 +90,26 @@ function fourthTime(t){
  const high=21, gravity=clamp(elapsed/160), rebound=clamp((elapsed-160)/175);
  let stepY=-high+high*gravity*gravity;
  if(elapsed>160&&elapsed<335)stepY-=4*4*4*rebound*(1-rebound);
- dot.style.transform='translate3d('+dx+'px,'+stepY+'px,0) rotate('+(-740*(1-u))+'deg)';dot.dataset.duration='3000';dot.dataset.edgeMs=edgeT.toFixed(3);dot.dataset.contactMs=(edgeT+160).toFixed(3);
+ if(!window.courseMotion.mobile()||!beadDone){dot.style.transform='translate3d('+dx+'px,'+stepY+'px,0) rotate('+(-740*(1-u))+'deg)';dot.dataset.duration='3000';dot.dataset.edgeMs=edgeT.toFixed(3);dot.dataset.contactMs=(edgeT+160).toFixed(3);if(t>=duration)beadDone=true}
  if(t>=edgeT+160&&!dot.dataset.contactAt){dot.dataset.contactAt=String(performance.now());dot.dataset.audioAtContact=String(window.courseSfx?.stats('bead')?.time??0)}
  const q=Math.max(0,t-3130)%3100, pecking=t>=3130&&!mq.matches&&q<590?Math.pow(Math.sin(Math.PI*q/590),2):0;
  const a=-12*pecking,r=a*Math.PI/180,footX=101,footY=35;
  const x=start4[0]+footX*(1-Math.cos(r))+footY*Math.sin(r);
  const y=start4[1]+footY*(1-Math.cos(r))-footX*Math.sin(r);
  fourth.draw(x,y,[1,0,0],a);
- birdHelp.style.transform='translate3d('+x+'px,'+y+'px,0) rotate('+a+'deg) translate('+(-395*.15)+'px,'+(-395*.51)+'px)';
- s4.dataset.sc24Phase=t<duration?'roll':t<3380?'watch':'peck';
+ const move='translate3d('+x+'px,'+y+'px,0) rotate('+a+'deg) translate('+(-395*.15)+'px,'+(-395*.51)+'px)';if(!window.courseMotion.mobile()||birdHelp.style.transform!==move)birdHelp.style.transform=move;
+ const phase=t<duration?'roll':t<3380?'watch':'peck';if(!window.courseMotion.mobile()||s4.dataset.sc24Phase!==phase)s4.dataset.sc24Phase=phase;
 }
-function enter4(withSound=true){cancelAnimationFrame(br);delete dot.dataset.contactAt;delete dot.dataset.audioAtContact;if(mq.matches){fourthTime(4820);return}if(withSound)window.courseSfx?.play('bead',{scenes:[4],reason:'bead-roll-start'});const st=performance.now();function tick(t){if(s4.hidden)return;fourthTime(t-st);br=requestAnimationFrame(tick)}tick(st)}
+function stop4(){cancelAnimationFrame(br);clearTimeout(brWait);br=brWait=0;delete s4.dataset.m3Quiet}
+function enter4(withSound=true){stop4();beadDone=false;window.courseMotion.reset('s4-peck');delete dot.dataset.contactAt;delete dot.dataset.audioAtContact;if(mq.matches){fourthTime(4820);s4.dataset.m3Quiet='1';return}if(withSound)window.courseSfx?.play('bead',{scenes:[4],reason:'bead-roll-start'});const st=performance.now();
+ function tick(now){if(s4.hidden)return;const t=now-st;
+ if(window.courseMotion.mobile()&&t>3720){const q=(t-3130)%3100;if(q>=590){fourthTime(t);s4.dataset.m3Quiet='1';br=0;brWait=setTimeout(()=>{brWait=0;br=requestAnimationFrame(tick)},Math.max(1,3100-q));return}}
+ if(s4.dataset.m3Quiet)delete s4.dataset.m3Quiet;
+ if(window.courseMotion.frame('s4-peck',now))fourthTime(t);br=requestAnimationFrame(tick)
+ }tick(st)}
+
 let was2=!s2.hidden,was4=!s4.hidden;
-function changed(){if(was2&&s2.hidden)reset2();if(!was4&&!s4.hidden)enter4();if(was4&&s4.hidden){dismiss();cancelAnimationFrame(br);delete s4.dataset.sc24Phase}was2=!s2.hidden;was4=!s4.hidden}
+function changed(){if(was2&&s2.hidden)reset2();if(!was4&&!s4.hidden)enter4();if(was4&&s4.hidden){dismiss();stop4();delete s4.dataset.sc24Phase}was2=!s2.hidden;was4=!s4.hidden}
 const mo=new MutationObserver(changed);for(const s of [s2,s4])mo.observe(s,{attributes:true,attributeFilter:['hidden']});
 if(was4)enter4();mq.addEventListener('change',()=>{if(!s2.hidden&&busy){reset2();if(mq.matches)dest(3)}if(!s4.hidden)enter4(false)});
 window.courseScene24=Object.freeze({pull,reset2,advance4:()=>dest(5),get phase2(){return s2.dataset.sc24Phase||'idle'},get phase4(){return s4.dataset.sc24Phase||'idle'}});

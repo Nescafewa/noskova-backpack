@@ -46,7 +46,7 @@ let idle=0;
 function prefetch(from){
  clearTimeout(idle);if(from>=7)return;
  // Fetch only the immediately following scene. Critical cover animation first.
- idle=setTimeout(()=>prepare(from+1,'low').catch(()=>{}),from===1?3050:650);
+ const tryNext=()=>{if(Number(document.querySelector('main')?.dataset.scene)!==from)return;if(window.courseMotion?.busy(from)){idle=setTimeout(tryNext,350);return}prepare(from+1,'low').catch(()=>{})};idle=setTimeout(tryNext,from===1?3050:(window.courseMotion?.mobile()?1050:650));
 }
 function init(){const scene=Number(document.querySelector('main')?.dataset.scene)||1;prefetch(scene)}
 document.addEventListener('course:scene',e=>prefetch(e.detail.slide));

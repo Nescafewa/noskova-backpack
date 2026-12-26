@@ -105,7 +105,13 @@ function applyApproved(){
  create(3,'bird',b3,()=>[q('#bird3-follow')],.260,2);
  create(3,'folder',p3,()=>[srcEnds(3,'Чёрная папка')],.711,1);create(3,'pencil',p3,()=>[q('#s3 .u23-pencil-art'),q('#u23-pencil-hit')],.711,2);
  const win=gp(4,'winter'),p4=gp(4,'pencil');
- create(4,'window',win,()=>[q('#s4 .rain-window')],.222,1);create(4,'garland',win,()=>[q('#s4 .garland')],.222,2);
+ const windowUnit=create(4,'window',win,()=>[q('#s4 .rain-window')],.222,1);create(4,'garland',win,()=>[q('#s4 .garland')],.222,2);
+ if(windowUnit&&!q('.m3-composite-snow',windowUnit.wrap)){
+  const glass=q('#s4 .rain-window'),style=getComputedStyle(glass),snow=D.createElement('div');snow.className='m3-composite-snow';snow.setAttribute('aria-hidden','true');
+  Object.assign(snow.style,{left:style.left||'929px',top:style.top||'-181px',width:style.width||'616px',height:style.height||'401px'});
+  for(let pane=0;pane<2;pane++){const crop=D.createElement('div');crop.className='m3-snow-pane';for(const cls of ['m3-snow-far','m3-snow-near']){const layer=D.createElement('i');layer.className=cls;crop.append(layer)}snow.append(crop)}
+  windowUnit.wrap.append(snow);clones.push(snow)
+ }
  create(4,'folder',p4,()=>[q('#s4 .dec25-folder-art'),q('#s4 .sc24-hit')],.5,1);
  create(4,'case',p4,()=>[srcEnds(4,'Открытый пенал с вещами'),q('#s4 .sc24-items')],.5,2);
  create(4,'bird',p4,()=>[q('#s4 .sc24-rig'),q('#s4 .dec25-bird-label-hit')],.5,3);
@@ -116,7 +122,22 @@ function applyApproved(){
  create(5,'passport',p5,()=>[q('#s5 .album-pass-art'),q('#s5 .album-pass-btn')],.605,2);
  create(5,'bag-rim',p5,()=>[q('#s5 .mobile-passport>img[style*="clip-path"]')],.605,3);
  create(5,'player',music5,()=>[q('#pod5')],.574,1);create(5,'bird',b5,()=>[q('#bird5-follow')],.218,1);
- create(6,'bag',gp(6,'tripbag'),()=>[q('#pack6')],.620,1);create(6,'bird',gp(6,'tickets'),()=>[q('#bird6')],.565,1);
+ create(6,'bag',gp(6,'tripbag'),()=>[q('#pack6')],.620,1);
+ const birdUnit=create(6,'bird',gp(6,'tickets'),()=>[q('#bird6')],.565,1);
+ if(birdUnit&&!q('.m3-ticket-layer',birdUnit.wrap)){
+  const art=q('#bird6'),pair=q('.ticket-pair',art),lip=art?.lastElementChild,defs=q('defs',art);
+  if(pair&&lip&&lip.tagName.toLowerCase()==='image'&&defs){
+   lip.classList.add('m3-original-lip');art.classList.add('m3-ticket-split');
+   const overlay=(node,name)=>{
+    const outer=art.cloneNode(false);outer.removeAttribute('id');outer.setAttribute('class',name);outer.setAttribute('aria-hidden','true');outer.style.pointerEvents='none';const geometry=getComputedStyle(art);for(const k of ['left','top','width','height'])outer.style[k]=geometry[k];
+    const own=defs.cloneNode(true),copy=node.cloneNode(true),ids=[...own.querySelectorAll('[id]')].map(e=>[e.id,e.id+'-'+name]);
+    for(const [a,b] of ids){const n=[...own.querySelectorAll('[id]')].find(x=>x.id===a);if(n)n.id=b;for(const item of [copy,...copy.querySelectorAll('*'),...own.querySelectorAll('*')])for(const attr of [...item.attributes]){
+      let v=attr.value;if(v.includes('url(#'+a+')'))v=v.split('url(#'+a+')').join('url(#'+b+')');if(v==='#'+a)v='#'+b;if(v!==attr.value)item.setAttribute(attr.name,v)
+    }}
+    copy.classList.remove('ticket-pair','m3-original-lip');outer.append(own,copy);birdUnit.wrap.append(outer);clones.push(outer)
+   };overlay(pair,'m3-ticket-layer');overlay(lip,'m3-ticket-lip')
+  }
+ }
  const p7=gp(7,'finale');if(!regFind(7,'bag')&&p7){
   const imgs=qa(':scope>img:not(.end-bird)',p7);
   if(imgs.length>=2){
@@ -151,7 +172,7 @@ function applyApproved(){
    const title=q('#s7 h1.m26-text'),caption=q('#s7 p.m26-text');
    if(title&&caption)pcss(caption,'top',(title.offsetTop+title.offsetHeight+U*18)+'px');
  }
- if(!regFrame&&[2,4,7].includes(Number(root.dataset.scene)))regFrame=requestAnimationFrame(registeredMotion);
+ requestRegisteredMotion();
 }
 
 // The alpha artwork is 504 by 317. The tip is referenced in the flipped 395-unit
@@ -178,15 +199,16 @@ function alignBead(dot,last){
  return beadAlignment={x:(t.left-b.left-b.width/2)/scale-dw*.24,y:(t.top-b.top-b.height/2)/scale+dh*.42};
 }
 
+let lastBeadFrame=null;function requestRegisteredMotion(){if(enabled&&!regFrame&&[2,4].includes(Number(root.dataset.scene)))regFrame=requestAnimationFrame(registeredMotion)}
 function registeredMotion(now){
- regFrame=0;if(!enabled)return;
+ regFrame=0;if(!enabled)return;let active=false;
  const item=entries.get('2:bird:m26-walker');
  if(item){const busy=!!scene(2).dataset.busy;if(busy&&!wasPull)patchClock=now;wasPull=busy;
-  if(busy){let t=Math.max(0,Math.min(1,(now-patchClock)/1450));t=t*t*(3-2*t);let a=affine(2,'bird',.575),b=affine(2,'pencil',.575);let m=new DOMMatrix(['a','b','c','d','e','f'].map(k=>a[k]+(b[k]-a[k])*t));transform(item,m)}
+  if(busy&&!scene(2).hidden){let t=Math.max(0,Math.min(1,(now-patchClock)/1450));active=t<1;t=t*t*(3-2*t);let a=affine(2,'bird',.575),b=affine(2,'pencil',.575);let m=new DOMMatrix(['a','b','c','d','e','f'].map(k=>a[k]+(b[k]-a[k])*t));transform(item,m)}
  }
  const dot=q('#s4 .sc24-b');
  if(dot&&!scene(4).hidden){
-  const original=dot.style.transform,match=original.match(/rotate\(([-.\d]+)deg\)/);if(match){
+  const original=dot.style.transform,match=original.match(/rotate\(([-.\d]+)deg\)/);active=active||scene(4).dataset.sc24Phase==='roll';if(match&&(lastBeadFrame!==original||!beadAlignment)){lastBeadFrame=original;
    const baseU=Math.max(0,Math.min(1,1+Number(match[1])/740)),f=meta(4,'folder'),bead=meta(4,'bead'),r=H/U/844;
    const ex=bead[4]+bead[6]/2,ey=bead[5]*r+bead[7]/2,sx=f[4]+f[6]*.12,sy=f[5]*r+f[7]*.36;
    // The contact in the existing sound recording is 1956 ms. The new diagonal
@@ -204,7 +226,7 @@ function registeredMotion(now){
  }
  // The finale's native journey already uses the actual viewport edge. Do not
  // shift its first frame onto the table; keep the same grab and return timings.
- if([2,4,7].includes(Number(root.dataset.scene)))regFrame=requestAnimationFrame(registeredMotion)
+ if(active)regFrame=requestAnimationFrame(registeredMotion)
 }
 function clearApproved(){
  cancelAnimationFrame(regFrame);regFrame=0;wasPull=false;for(const fn of cleanups.splice(0))fn();
@@ -215,7 +237,7 @@ function clearApproved(){
 }
 
 function arrange(){
- if(!enabled)return;beadAlignment=null;
+ if(!enabled)return;beadAlignment=null;lastBeadFrame=null;
  H=1600*root.clientHeight/1600; // logical portrait height set below; clientHeight is untransformed
  const h=H;
  // Cover: crop the front-facing original photograph to the bag, retaining its texture.
@@ -277,7 +299,7 @@ function leave(){
 }
 function mode(){if(mq.matches){enter();schedule()}else leave()}
 mq.addEventListener('change',mode);window.addEventListener('resize',schedule);window.visualViewport?.addEventListener('resize',schedule);
-D.addEventListener('course:scene',schedule);
+D.addEventListener('course:scene',schedule);new MutationObserver(requestRegisteredMotion).observe(scene(2),{attributes:true,attributeFilter:['data-busy']});new MutationObserver(requestRegisteredMotion).observe(scene(4),{attributes:true,attributeFilter:['data-sc24-phase']});
 new MutationObserver(records=>{if(enabled&&records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&n.matches?.('.arrival-flight,.arrival-walker,#bird3-follow,#bird5-follow'))))schedule()}).observe(root,{childList:true,subtree:true});
 window.courseMobile={get active(){return enabled},get height(){return H},motionRect(){return (regFind(7,'socks','m26-sockstage')||planes.get('7-finale'))?.getBoundingClientRect()},motionBounds(){const r=(regFind(7,'socks','m26-sockstage')||planes.get('7-finale'))?.getBoundingClientRect(),a=root.getBoundingClientRect();return r?{left:(a.left-r.left)*1600/r.width,right:(a.right-r.left)*1600/r.width}:{left:0,right:1600}},coverRect(){return (regFind(1,'bird')||planes.get('1-cover'))?.getBoundingClientRect()}};
 mode();

@@ -100,10 +100,12 @@ if(window.courseSfx){
   if(mobile){const target=44/scale;if(w<target){left-=(target-w)/2;w=target}if(h<target){top-=target-h;h=target}}let x=Math.max(0,left),y=Math.max(0,top);w=Math.min(left+w,1600)-x;h=Math.min(top+h,limitH)-y;
   return w>=35&&h>=35?[x,y,w,h]:null
  }
- function update(now){raf=0;if(document.hidden)return;const n=current;if(now-last>55){last=now;
-  for(const [id,bt] of hits){if(id!==n){bt.hidden=true;continue}let box=rectFor(id);bt.hidden=!box;if(box)Object.assign(bt.style,{left:box[0]+'px',top:box[1]+'px',width:box[2]+'px',height:box[3]+'px'})}
- }raf=requestAnimationFrame(update)}
- function wake(){if(!raf&&!document.hidden)raf=requestAnimationFrame(update)}
- d.addEventListener('course:scene',wake);d.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else wake()});wake()
+ let timer=0,followUntil=0;
+ function update(now){raf=0;timer=0;if(document.hidden)return;const n=current,m=window.courseMotion.mobile();if(m||now-last>55){last=now;
+  for(const [id,bt] of hits){if(id!==n){if(!m||!bt.hidden)bt.hidden=true;continue}let box=rectFor(id);if(!m||bt.hidden!==!box)bt.hidden=!box;if(box){let o={left:box[0]+'px',top:box[1]+'px',width:box[2]+'px',height:box[3]+'px'};if(m){for(const [k,v] of Object.entries(o))window.courseMotion.style(bt,k,v)}else Object.assign(bt.style,o)}}
+ }if(m){const moving=n===1&&window.courseArrival?.cover!=='observing'||n===2&&!!s2.dataset.busy||n===7&&!['armed','watching','idle'].includes(q('#s7').dataset.finale)||n===7&&now<followUntil;if(moving)timer=setTimeout(()=>update(performance.now()),100)}else raf=requestAnimationFrame(update)}
+ function wake(){if(!document.hidden){if(window.courseMotion.mobile()){if(!timer)timer=setTimeout(()=>update(performance.now()),0)}else if(!raf)raf=requestAnimationFrame(update)}}
+ d.addEventListener('course:scene',wake);window.addEventListener('resize',wake);window.visualViewport?.addEventListener('resize',wake);d.addEventListener('pointermove',()=>{if(window.courseMotion.mobile()&&current===7){followUntil=performance.now()+700;wake()}},{passive:true});new MutationObserver(wake).observe(q('#s7'),{attributes:true,attributeFilter:['data-finale']});new MutationObserver(wake).observe(s2,{attributes:true,attributeFilter:['data-busy']});
+ d.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);clearTimeout(timer);raf=250*0;timer=0}else wake()});wake()
 }
 })();
